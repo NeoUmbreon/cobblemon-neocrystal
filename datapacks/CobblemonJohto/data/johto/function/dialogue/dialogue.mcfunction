@@ -58,9 +58,9 @@ tag @s[scores={DialogueTrigger=98,TalkTime=66..}] add Dialogue98
 
 execute as @s[scores={DialogueTrigger=103,TalkTime=1}] run clear @s prismarine_shard
 
+#TODO: Rework Lugia/Ho-Oh events & sfx
 execute as @s[scores={DialogueTrigger=103,TalkTime=1}] run stopsound @s record
 execute as @s[scores={DialogueTrigger=103,TalkTime=1}] run playsound lugiaspawn record @s ~ ~ ~ 1000 1 1
-execute as @s[scores={DialogueTrigger=103,TalkTime=1}] run scoreboard players set @s MusicCooldown 20
 tellraw @s[scores={DialogueTrigger=103,TalkTime=1}] {"text":"Your Silver Wing grew brighter!"}
 
 execute as @s[scores={DialogueTrigger=103,TalkTime=16},tag=SilverPick] positioned 1250 30 229 run pokespawn lugia level=45 moves=extrasensory,raindance,hydropump,aeroblast

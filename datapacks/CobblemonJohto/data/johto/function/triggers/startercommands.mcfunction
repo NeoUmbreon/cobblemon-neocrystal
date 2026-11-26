@@ -106,9 +106,6 @@ scoreboard players set @s HOFTrigger 0
 scoreboard players set @s MapHold 0
 scoreboard players set @s MegaStones 0
 scoreboard players set @s MomState 1
-scoreboard players set @s MusicCooldown 0
-scoreboard players set @s MusicLoop 0
-scoreboard players set @s MusicState 0
 scoreboard players set @s OddEgg 0
 scoreboard players set @s rng 0
 scoreboard players set @s Sleeping 0
