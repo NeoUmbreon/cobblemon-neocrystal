@@ -17,7 +17,7 @@ v.trainer_id = v.trainer_data.doubles_id != 0 ? v.trainer_data.doubles_id : t.cl
     return q.npc.run_dialogue(q.player, t.class + '_interaction_fail');
 
 (q.is_blank(v.trainer_data.rematch_condition) || !q.run_molang(v.trainer_data.rematch_condition))
-&& (v.trainer_data.no_rematch || !q.player.main_held_item.item.is_of('nether_star'))
+&& (v.trainer_data.no_vsseeker || !q.player.main_held_item.item.is_of('nether_star'))
 && q.get_variable(q.player.data.battle_records, v.trainer_id + '_wins') >= 1 ?
     return q.npc.run_dialogue(q.player, t.class + '_end_defeated');
 
