@@ -14,5 +14,5 @@ c.player.data.battle_records == 0 ? {
     t.emptystruct.0 = 0;
     q.delete_variables(t.emptystruct);
     c.player.data.battle_records = t.emptystruct;
-    c.player.save_data
+    c.player.save_data;
 };
