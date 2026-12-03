@@ -162,7 +162,7 @@
     "no_vsseeker": true,
     "rematch_condition": "!q.player.has_tag('Bruno')"
   },
-  "bruno_vsseeker": {
+  "bruno_rematch": {
     "no_autobattle": true,
     "no_vsseeker": true,
     "rematch_condition": "!q.player.has_tag('Bruno')"
