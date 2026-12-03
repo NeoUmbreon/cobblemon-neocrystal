@@ -1,0 +1,22 @@
+'one-time script to migrate legacy defeated.trainer_id tags to molang store';
+!q.entity.is_player && q.player == 0 ? { q.print('Error: tag migration must have a player'); return 0 };
+q.player == 0 ? q.set_query('player', q.entity);
+
+'this double-traverse may be overkill, but remove_tag probably re-indexes. idc enough to find out';
+t.to_remove = q.array;
+for_each(t.tag, q.player.tags, {
+    q.is_included(t.tag, 'defeated.') ? q.append(t.to_remove, t.tag);
+});
+
+q.length(t.to_remove) == 0 ? {
+    q.player.tell('Found no tags to migrate');
+    return 0;
+};
+
+for_each(t.tag, t.to_remove, {
+    q.player.remove_tag(t.tag);
+    q.set_variable(q.player.data.battle_records, q.replace(t.tag, 'defeated.', '') + '_wins', 1);
+});
+
+q.player.tell('Migrated ' + q.to_string(q.length(t.to_remove)) + ' tags');
+q.player.save_data;
