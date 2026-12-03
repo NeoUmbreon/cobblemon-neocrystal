@@ -159,11 +159,13 @@
   },
   "bruno": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Bruno')"
   },
   "bruno_rematch": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Bruno')"
   },
   "bugcatcherabner": {},
   "bugcatcheral": {
@@ -336,11 +338,13 @@
   "jugglerirwin": {},
   "karen": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Karen')"
   },
   "karen_rematch": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Karen')"
   },
   "kimonokuni": {},
   "kimonomiki": {},
@@ -349,19 +353,23 @@
   "kimonozuki": {},
   "koga": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Koga')"
   },
   "koga_rematch": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Koga')"
   },
   "lance": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Lance')"
   },
   "lance_rematch": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Lance')"
   },
   "lasscarrie": {
     "no_rematch": true
@@ -824,11 +832,13 @@
   },
   "will": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Will')"
   },
   "will_rematch": {
     "no_autobattle": true,
-    "no_rematch": true
+    "no_rematch": true,
+    "rematch_condition": "!q.player.has_tag('Will')"
   },
   "youngcoupleduff": {
     "doubles_id": "youngcoupleduffandeda"

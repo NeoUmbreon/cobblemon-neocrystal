@@ -9,3 +9,10 @@ c.player.has_tag('SafariState') ? {
 };
 
 q.run_command('execute as ' + c.player.username + ' if score @s BattleCD matches 0..2 run scoreboard players set @s BattleCD 3');
+
+c.player.data.battle_records == 0 ? {
+    t.emptystruct.0 = 0;
+    q.delete_variables(t.emptystruct);
+    c.player.data.battle_records = t.emptystruct;
+    c.player.save_data
+};

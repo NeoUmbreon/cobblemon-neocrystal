@@ -1,6 +1,6 @@
 {
     "initializationAction": [
-        "q.player.has_tag('defeated.acetrainerkate') ? q.dialogue.set_page('cleared');"
+        "q.player.data.battle_records.acetrainerkate_wins >= 1 ? q.dialogue.set_page('cleared');"
     ],
     "speakers": {
         "npc": {
