@@ -6,8 +6,8 @@ scoreboard players add @s RadioSelectTemp 1
 # Compare, exit if slot hasn't changed
 execute if score @s RadioSelectTemp = @s RadioSelect run return fail
 
-# Fade (switching slot or sound mode)
-execute unless score @s RadioSelect matches 0 run runmolang "q.run_script('cobblemon:fade_music', 667)" @s
+# Fade (switching sound mode)
+execute if score @s RadioSelect matches -1 run runmolang "q.run_script('cobblemon:fade_music', 667)" @s
 
 # Kill (refresh or cold start)
 execute if score @s RadioSelect matches 0 run stopsound @s music
@@ -19,5 +19,5 @@ scoreboard players operation @s RadioSelect = @s RadioSelectTemp
 # Re-resolve musictitles if intentionally set to 0 (cold start or switching sound mode)
 execute if score @s MusicTitles matches 0 at @s run function johto:world/musictitles
 
-# TODO: Update radio station
+# Update radio station
 function johto:world/radiostations

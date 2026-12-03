@@ -7,3 +7,6 @@ execute unless score @s MusicTitles matches 0 run tag @s remove CyclingMusic
 
 # Update score
 $scoreboard players set @s MusicTitles $(location)
+
+# If tuned into a radio station, re-resolve
+execute if score @s RadioSelect matches 3..8 run function johto:sound/radiostationmusic

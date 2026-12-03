@@ -23,9 +23,9 @@ t.sound_data.lock_until > 0 ? {
                 t.sound_data.requested_priority = 3;
                 break;
             };
-            q.player.has_tag('RadioStationMusic') ? {
-                'TODO';
-                t.sound_data.requested_priority = 2; 'should probably be 0 if tag gets removed';
+            t.sound_data.radiostation_track != 0 ? {
+                t.sound_data.requested_track = t.sound_data.radiostation_track;
+                t.sound_data.requested_priority = 2;
                 break;
             };
             q.player.has_tag('Surfing') ? {
