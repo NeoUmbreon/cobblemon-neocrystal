@@ -1,11 +1,12 @@
-{   "initializationAction": [              
+{
+  "initializationAction": [
     "c.npc.set_chatting();",
     "q.player.add_tag('Dialogue68');",
     "q.run_command('scoreboard players set ' + q.player.username + ' BattleEnd 1');",
     "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 5');",
     "q.player.tell('&7&oYou got ₽2,176 for winning!');",
     "q.run_command('scoreboard players add ' + q.player.username + ' Money 2176');"
-        ],
+  ],
   "speakers": {
     "npc": {
       "name": "Silver",
@@ -22,185 +23,187 @@
       "id": "greeting",
       "speaker": "npc",
       "lines": [
-          "...Why...\nWhy do I lose?"
+        "...Why...\nWhy do I lose?"
       ],
       "input": {
-          "type": "option",
-          "vertical": false,
-          "options": [
-              {
-                  "text": "Next",
-                  "value": "next",
-                  "action": "q.dialogue.next_page;"
-              }
-          ]
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
       }
-  },
+    },
     {
       "id": "page2",
       "speaker": "npc",
       "lines": [
-          "I've assembled the toughest Pokémon.\nI didn't ease up on the gas."
+        "I've assembled the toughest Pokémon.\nI didn't ease up on the gas."
       ],
       "input": {
-          "type": "option",
-          "vertical": false,
-          "options": [
-              {
-                  "text": "Next",
-                  "value": "next",
-                  "action": "q.dialogue.next_page;"
-              }
-          ]
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
       }
-  },
+    },
     {
       "id": "page3",
       "speaker": "npc",
       "lines": [
-          "So why do I lose?"
+        "So why do I lose?"
       ],
       "input": {
-          "type": "option",
-          "vertical": false,
-          "options": [
-              {
-                  "text": "Next",
-                  "value": "next",
-                  "action": "q.dialogue.next_page;"
-              }
-          ]
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
       }
-  },
+    },
     {
       "id": "page4",
       "speaker": "npc",
       "lines": [
-          "...I don't understand."
+        "...I don't understand."
       ],
       "input": {
-          "type": "option",
-          "vertical": false,
-          "options": [
-              {
-                  "text": "Next",
-                  "value": "next",
-                  "action": "q.dialogue.next_page;"
-              }
-          ]
-      }
-  },
-  {
-    "id": "page5",
-    "speaker": "npc",
-    "lines": [
-        "Is what that Lance guy said true?\nThat I don't treat Pokémon properly?"
-    ],
-    "input": {
         "type": "option",
         "vertical": false,
         "options": [
-            {
-                "text": "Next",
-                "value": "next",
-                "action": "q.dialogue.next_page;"
-            }
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
         ]
-    }
-},
-{
-  "id": "page6",
-  "speaker": "npc",
-  "lines": [
-      "Love..."
-  ],
-  "input": {
-      "type": "option",
-      "vertical": false,
-      "options": [
+      }
+    },
+    {
+      "id": "page5",
+      "speaker": "npc",
+      "lines": [
+        "Is what that Lance guy said true?\nThat I don't treat Pokémon properly?"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
           {
-              "text": "Next",
-              "value": "next",
-              "action": "q.dialogue.next_page;"
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
           }
-      ]
-  }
-},
-{
-  "id": "page7",
-  "speaker": "npc",
-  "lines": [
-      "Trust..."
-  ],
-  "input": {
-      "type": "option",
-      "vertical": false,
-      "options": [
+        ]
+      }
+    },
+    {
+      "id": "page6",
+      "speaker": "npc",
+      "lines": [
+        "Love..."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
           {
-              "text": "Next",
-              "value": "next",
-              "action": "q.dialogue.next_page;"
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
           }
-      ]
-  }
-},
-{
-  "id": "page8",
-  "speaker": "npc",
-  "lines": [
-      "Are they really what I lack?\nAre they keeping me from winning?"
-  ],
-  "input": {
-      "type": "option",
-      "vertical": false,
-      "options": [
+        ]
+      }
+    },
+    {
+      "id": "page7",
+      "speaker": "npc",
+      "lines": [
+        "Trust..."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
           {
-              "text": "Next",
-              "value": "next",
-              "action": "q.dialogue.next_page;"
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
           }
-      ]
-  }
-},
-{
-  "id": "page9",
-  "speaker": "npc",
-  "lines": [
-      "I... I just don't understand. But it's not going to end here. Not now.\nNot because of this."
-  ],
-  "input": {
-      "type": "option",
-      "vertical": false,
-      "options": [
+        ]
+      }
+    },
+    {
+      "id": "page8",
+      "speaker": "npc",
+      "lines": [
+        "Are they really what I lack?\nAre they keeping me from winning?"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
           {
-              "text": "Next",
-              "value": "next",
-              "action": "q.dialogue.next_page;"
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
           }
-      ]
-  }
-},
+        ]
+      }
+    },
+    {
+      "id": "page9",
+      "speaker": "npc",
+      "lines": [
+        "I... I just don't understand. But it's not going to end here. Not now.\nNot because of this."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
     {
       "id": "page10",
       "speaker": "npc",
-      "lines": ["I won't give up my dream of becoming the world's best Pokémon Trainer!"],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": [
-                            "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 0');",
-                            "q.run_command('execute as ' + q.player.username + ' run function johto:tools/forceclick');",
-                            "q.dialogue.close();",
-                            "q.run_command('scoreboard players set ' + q.player.username + ' TriggerCommand 96');"
-                          ]
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": []
+      "lines": [
+        "I won't give up my dream of becoming the world's best Pokémon Trainer!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": [
+              "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 0');",
+              "q.run_command('execute as ' + q.player.username + ' run function johto:tools/forceclick');",
+              "q.dialogue.close();",
+              "q.run_command('scoreboard players set ' + q.player.username + ' TriggerCommand 96');"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }

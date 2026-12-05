@@ -1,11 +1,12 @@
-{   "initializationAction": [              
+{
+  "initializationAction": [
     "c.npc.set_chatting();",
     "q.player.add_tag('Dialogue20');",
     "q.run_command('scoreboard players set ' + q.player.username + ' BattleEnd 1');",
     "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 5');",
     "q.player.tell('&7&oYou got ₽1,152 for winning!');",
     "q.run_command('scoreboard players add ' + q.player.username + ' Money 1152');"
-        ],
+  ],
   "speakers": {
     "npc": {
       "name": "Silver",
@@ -22,149 +23,151 @@
       "id": "greeting",
       "speaker": "npc",
       "lines": [
-          "...Humph!\nUseless Pokémon!"
+        "...Humph!\nUseless Pokémon!"
       ],
       "input": {
-          "type": "option",
-          "vertical": false,
-          "options": [
-              {
-                  "text": "Next",
-                  "value": "next",
-                  "action": "q.dialogue.next_page;"
-              }
-          ]
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
       }
-  },
+    },
     {
       "id": "page2",
       "speaker": "npc",
       "lines": [
-          "Listen, you. You won only because my Pokémon were weak."
+        "Listen, you. You won only because my Pokémon were weak."
       ],
       "input": {
-          "type": "option",
-          "vertical": false,
-          "options": [
-              {
-                  "text": "Next",
-                  "value": "next",
-                  "action": "q.dialogue.next_page;"
-              }
-          ]
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
       }
-  },
+    },
     {
       "id": "page3",
       "speaker": "npc",
       "lines": [
-          "I hate the weak."
+        "I hate the weak."
       ],
       "input": {
-          "type": "option",
-          "vertical": false,
-          "options": [
-              {
-                  "text": "Next",
-                  "value": "next",
-                  "action": "q.dialogue.next_page;"
-              }
-          ]
-      }
-  },
-  {
-    "id": "page4",
-    "speaker": "npc",
-    "lines": [
-        "Pokémon, Trainers.\nIt doesn't matter who or what."
-    ],
-    "input": {
         "type": "option",
         "vertical": false,
         "options": [
-            {
-                "text": "Next",
-                "value": "next",
-                "action": "q.dialogue.next_page;"
-            }
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
         ]
-    }
-},
-{
-  "id": "page5",
-  "speaker": "npc",
-  "lines": [
-      "I hate to see them hanging around.\nThat goes for Team Rocket, too."
-  ],
-  "input": {
-      "type": "option",
-      "vertical": false,
-      "options": [
+      }
+    },
+    {
+      "id": "page4",
+      "speaker": "npc",
+      "lines": [
+        "Pokémon, Trainers.\nIt doesn't matter who or what."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
           {
-              "text": "Next",
-              "value": "next",
-              "action": "q.dialogue.next_page;"
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
           }
-      ]
-  }
-},
-{
-  "id": "page6",
-  "speaker": "npc",
-  "lines": [
-      "They think they are big and tough as long as they are in a group."
-  ],
-  "input": {
-      "type": "option",
-      "vertical": false,
-      "options": [
+        ]
+      }
+    },
+    {
+      "id": "page5",
+      "speaker": "npc",
+      "lines": [
+        "I hate to see them hanging around.\nThat goes for Team Rocket, too."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
           {
-              "text": "Next",
-              "value": "next",
-              "action": "q.dialogue.next_page;"
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
           }
-      ]
-  }
-},
-{
-  "id": "page7",
-  "speaker": "npc",
-  "lines": [
-      "But get them alone, and they're weak.\nI hate them all."
-  ],
-  "input": {
-      "type": "option",
-      "vertical": false,
-      "options": [
+        ]
+      }
+    },
+    {
+      "id": "page6",
+      "speaker": "npc",
+      "lines": [
+        "They think they are big and tough as long as they are in a group."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
           {
-              "text": "Next",
-              "value": "next",
-              "action": "q.dialogue.next_page;"
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
           }
-      ]
-  }
-},
+        ]
+      }
+    },
+    {
+      "id": "page7",
+      "speaker": "npc",
+      "lines": [
+        "But get them alone, and they're weak.\nI hate them all."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
     {
       "id": "page8",
       "speaker": "npc",
-      "lines": ["You stay out of my way.\nYou won't be an exception if you get in my way."],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": [
-                            "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 0');",
-                            "q.run_command('execute as ' + q.player.username + ' run function johto:tools/forceclick');",
-                            "q.dialogue.close();",
-                            "q.run_command('scoreboard players set ' + q.player.username + ' TriggerCommand 95');"
-                          ]
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": []
+      "lines": [
+        "You stay out of my way.\nYou won't be an exception if you get in my way."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": [
+              "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 0');",
+              "q.run_command('execute as ' + q.player.username + ' run function johto:tools/forceclick');",
+              "q.dialogue.close();",
+              "q.run_command('scoreboard players set ' + q.player.username + ' TriggerCommand 95');"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }
