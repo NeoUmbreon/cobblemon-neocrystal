@@ -1,123 +1,123 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.player.add_tag('Dialogue58');",
-        "q.run_script('battle_end', 1);",
-        "q.player.tell('&7&oYou got ₽1,584 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 1584');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": {
-                "type": "expression",
-                "expression": "q.npc.name"
-            },
-            "face": "q.npc.face;"
-        },
-        "murkrow": {
-            "name": "Murkrow",
-            "face": {
-                "type": "artificial",
-                "modelType": "pokemon",
-                "identifier": "cobblemon:murkrow",
-                "isLeftSide": false
-            }
-        }
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.player.add_tag('Dialogue58');",
+    "q.run_script('battle_end', 1);",
+    "q.player.tell('&7&oYou got ₽1,584 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 1584');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": {
+        "type": "expression",
+        "expression": "q.npc.name"
+      },
+      "face": "q.npc.face;"
     },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "I... I couldn't do a thing..."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.set_page('page2');"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page2",
-            "speaker": "npc",
-            "lines": [
-                "Giovanni, please forgive me..."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page3",
-            "speaker": "npc",
-            "lines": [
-                "No, I can't let this affect me. I have to inform the others..."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.set_page('page4');"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page4",
-            "speaker": "murkrow",
-            "lines": [
-                "The password is... "
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.set_page('page5');"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page5",
-            "speaker": "murkrow",
-            "lines": [
-                "HAIL GIOVANNI."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": "q.dialogue.close();"
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": []
+    "murkrow": {
+      "name": "Murkrow",
+      "face": {
+        "type": "artificial",
+        "modelType": "pokemon",
+        "identifier": "cobblemon:murkrow",
+        "isLeftSide": false
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "I... I couldn't do a thing..."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('page2');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page2",
+      "speaker": "npc",
+      "lines": [
+        "Giovanni, please forgive me..."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "page3",
+      "speaker": "npc",
+      "lines": [
+        "No, I can't let this affect me. I have to inform the others..."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('page4');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page4",
+      "speaker": "murkrow",
+      "lines": [
+        "The password is... "
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('page5');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page5",
+      "speaker": "murkrow",
+      "lines": [
+        "HAIL GIOVANNI."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": "q.dialogue.close();"
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }

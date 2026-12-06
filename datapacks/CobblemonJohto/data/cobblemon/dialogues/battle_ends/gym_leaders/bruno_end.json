@@ -1,47 +1,47 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.player.add_tag('Bruno');",
-        "q.run_script('battle_end', 3);",
-        "q.player.tell('&7&oYou got ₽5,520 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 5520');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": "Bruno",
-            "face": {
-                "type": "artificial",
-                "modelType": "npc",
-                "identifier": "cobblemon:bruno",
-                "isLeftSide": true
-            }
-        }
-    },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "Why?!\n...How could we lose?"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.npc.run_dialogue(q.player, 'bruno_end_defeated');"
-                        ]
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": [
-        "q.run_script('fade_battle_music');",
-        "q.dialogue.close();"
-    ]
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.player.add_tag('Bruno');",
+    "q.run_script('battle_end', 3);",
+    "q.player.tell('&7&oYou got ₽5,520 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 5520');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": "Bruno",
+      "face": {
+        "type": "artificial",
+        "modelType": "npc",
+        "identifier": "cobblemon:bruno",
+        "isLeftSide": true
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "Why?!\n...How could we lose?"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.npc.run_dialogue(q.player, 'bruno_end_defeated');"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": [
+    "q.run_script('fade_battle_music');",
+    "q.dialogue.close();"
+  ]
 }

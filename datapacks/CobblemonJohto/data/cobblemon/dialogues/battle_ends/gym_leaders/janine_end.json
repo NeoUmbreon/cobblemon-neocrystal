@@ -1,185 +1,185 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.run_script('johto:clear_gym','fuchsia');",
-        "q.player.add_tag('Janine');",
-        "q.run_script('battle_end', 2);",
-        "q.player.tell('&7&oYou got ₽6,000 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 6000');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": "Janine",
-            "face": {
-                "type": "artificial",
-                "modelType": "npc",
-                "identifier": "cobblemon:janine",
-                "isLeftSide": true
-            }
-        },
-        "none": {
-            "name": " "
-        }
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.run_script('johto:clear_gym','fuchsia');",
+    "q.player.add_tag('Janine');",
+    "q.run_script('battle_end', 2);",
+    "q.player.tell('&7&oYou got ₽6,000 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 6000');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": "Janine",
+      "face": {
+        "type": "artificial",
+        "modelType": "npc",
+        "identifier": "cobblemon:janine",
+        "isLeftSide": true
+      }
     },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "...!!!",
-                "So... So strong!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page2",
-            "speaker": "npc",
-            "lines": [
-                "I see... You have defeated Koga, my father and a member of the Elite Four, to come here."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page3",
-            "speaker": "npc",
-            "lines": [
-                "No wonder you are strong!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page4",
-            "speaker": "npc",
-            "lines": [
-                "You've definitely won...",
-                "Here's the Soul Badge. Take it."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/getbadge');",
-                            "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:badges/kanto/badge5');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "badge",
-            "speaker": "none",
-            "lines": [
-                "You received the Soul Badge from Janine!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page5",
-            "speaker": "npc",
-            "lines": [
-                "You're so tough!",
-                "I have a special gift!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page6",
-            "speaker": "npc",
-            "lines": [
-                "It's Poison Jab, a powerful Poison-type move that may poison its victim."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/gettm');",
-                            "q.run_command('execute as ' + q.player.username + ' run givetm poisonjab 5');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "loot",
-            "speaker": "none",
-            "lines": [
-                "Obtained the Poison Jab TMs!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.npc.run_dialogue(q.player, 'janine_end_defeated');"
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": []
+    "none": {
+      "name": " "
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "...!!!",
+        "So... So strong!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "page2",
+      "speaker": "npc",
+      "lines": [
+        "I see... You have defeated Koga, my father and a member of the Elite Four, to come here."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page3",
+      "speaker": "npc",
+      "lines": [
+        "No wonder you are strong!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page4",
+      "speaker": "npc",
+      "lines": [
+        "You've definitely won...",
+        "Here's the Soul Badge. Take it."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/getbadge');",
+              "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:badges/kanto/badge5');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "badge",
+      "speaker": "none",
+      "lines": [
+        "You received the Soul Badge from Janine!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page5",
+      "speaker": "npc",
+      "lines": [
+        "You're so tough!",
+        "I have a special gift!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page6",
+      "speaker": "npc",
+      "lines": [
+        "It's Poison Jab, a powerful Poison-type move that may poison its victim."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/gettm');",
+              "q.run_command('execute as ' + q.player.username + ' run givetm poisonjab 5');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot",
+      "speaker": "none",
+      "lines": [
+        "Obtained the Poison Jab TMs!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.npc.run_dialogue(q.player, 'janine_end_defeated');"
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }

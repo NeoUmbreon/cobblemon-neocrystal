@@ -1,63 +1,63 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.player.add_tag('RocketPW1');",
-        "q.run_script('battle_end', 1);",
-        "q.player.tell('&7&oYou got ₽720 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 720');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": {
-                "type": "expression",
-                "expression": "q.npc.name"
-            },
-            "face": "q.npc.face;"
-        }
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.player.add_tag('RocketPW1');",
+    "q.run_script('battle_end', 1);",
+    "q.player.tell('&7&oYou got ₽720 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 720');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": {
+        "type": "expression",
+        "expression": "q.npc.name"
+      },
+      "face": "q.npc.face;"
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "The password for the boss's door--"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('page2');"
+          }
+        ]
+      }
     },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "The password for the boss's door--"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.set_page('page2');"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page2",
-            "speaker": "npc",
-            "lines": [
-                "SLOWPOKETAIL."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.dialogue.close();"
-                        ]
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": [
-        "q.run_script('fade_battle_music');",
-        "q.dialogue.close();"
-    ]
+    {
+      "id": "page2",
+      "speaker": "npc",
+      "lines": [
+        "SLOWPOKETAIL."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.close();"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": [
+    "q.run_script('fade_battle_music');",
+    "q.dialogue.close();"
+  ]
 }

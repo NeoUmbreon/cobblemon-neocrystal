@@ -1,202 +1,202 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.run_script('johto:clear_gym','azalea');",
-        "q.player.add_tag('Bugsy');",
-        "q.run_script('battle_end', 2);",
-        "q.player.tell('&7&oYou got ₽1,800 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 1800');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": "Bugsy",
-            "face": {
-                "type": "artificial",
-                "modelType": "npc",
-                "identifier": "cobblemon:bugsy",
-                "isLeftSide": true
-            }
-        },
-        "none": {
-            "name": " "
-        }
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.run_script('johto:clear_gym','azalea');",
+    "q.player.add_tag('Bugsy');",
+    "q.run_script('battle_end', 2);",
+    "q.player.tell('&7&oYou got ₽1,800 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 1800');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": "Bugsy",
+      "face": {
+        "type": "artificial",
+        "modelType": "npc",
+        "identifier": "cobblemon:bugsy",
+        "isLeftSide": true
+      }
     },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "Aw, that's the end of it..."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page2",
-            "speaker": "npc",
-            "lines": [
-                "Whoa, amazing!",
-                "You're an expert on Pokémon!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page3",
-            "speaker": "npc",
-            "lines": [
-                "My research isn't complete yet.",
-                "OK, you win. Take this Badge."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": [
-                            "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/getbadge');",
-                            "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:badges/badge2');",
-                            "q.dialogue.close();"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "badge",
-            "speaker": "none",
-            "lines": [
-                "You received the Hive Badge from Bugsy!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page4",
-            "speaker": "npc",
-            "lines": [
-                "Here, I also want you to have these."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/gettm');",
-                            "q.run_command('execute as ' + q.player.username + ' run givetm uturn 5');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "loot",
-            "speaker": "none",
-            "lines": [
-                "Obtained the U-turn TMs!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page5",
-            "speaker": "npc",
-            "lines": [
-                "Those contain U-turn."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page6",
-            "speaker": "npc",
-            "lines": [
-                "It lets your Pokémon attack, then switch with the next Pokémon in your party."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page7",
-            "speaker": "npc",
-            "lines": [
-                "Isn't that great?"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": "q.dialogue.close;"
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": []
+    "none": {
+      "name": " "
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "Aw, that's the end of it..."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "page2",
+      "speaker": "npc",
+      "lines": [
+        "Whoa, amazing!",
+        "You're an expert on Pokémon!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page3",
+      "speaker": "npc",
+      "lines": [
+        "My research isn't complete yet.",
+        "OK, you win. Take this Badge."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": [
+              "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/getbadge');",
+              "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:badges/badge2');",
+              "q.dialogue.close();"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "badge",
+      "speaker": "none",
+      "lines": [
+        "You received the Hive Badge from Bugsy!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page4",
+      "speaker": "npc",
+      "lines": [
+        "Here, I also want you to have these."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/gettm');",
+              "q.run_command('execute as ' + q.player.username + ' run givetm uturn 5');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot",
+      "speaker": "none",
+      "lines": [
+        "Obtained the U-turn TMs!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page5",
+      "speaker": "npc",
+      "lines": [
+        "Those contain U-turn."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page6",
+      "speaker": "npc",
+      "lines": [
+        "It lets your Pokémon attack, then switch with the next Pokémon in your party."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page7",
+      "speaker": "npc",
+      "lines": [
+        "Isn't that great?"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": "q.dialogue.close;"
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }

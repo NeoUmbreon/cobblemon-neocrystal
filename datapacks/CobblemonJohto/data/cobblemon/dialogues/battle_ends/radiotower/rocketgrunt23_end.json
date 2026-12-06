@@ -1,117 +1,117 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.run_script('battle_end', 1);",
-        "q.player.add_tag('Dialogue66');",
-        "q.player.tell('&7&oYou got ₽1,200 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 1200');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": {
-                "type": "expression",
-                "expression": "q.npc.name"
-            },
-            "face": "q.npc.face;"
-        }
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.run_script('battle_end', 1);",
+    "q.player.add_tag('Dialogue66');",
+    "q.player.tell('&7&oYou got ₽1,200 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 1200');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": {
+        "type": "expression",
+        "expression": "q.npc.name"
+      },
+      "face": "q.npc.face;"
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "OK, OK. I'll tell you where he is."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
     },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "OK, OK. I'll tell you where he is."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page2",
-            "speaker": "npc",
-            "lines": [
-                "Listen carefully."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page3",
-            "speaker": "npc",
-            "lines": [
-                "We stashed the real Director in the underground warehouse. It's at the far end of the Goldenrod Tunnel."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page4",
-            "speaker": "npc",
-            "lines": [
-                "I am a nice guy. I will give you the Basement Key to get to the underground warehouse."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page5",
-            "speaker": "npc",
-            "lines": [
-                "Take it with gratitude!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": [
-                            "q.player.tell('&7&oYou received a key to the Underground!');",
-                            "q.dialogue.close();"
-                        ]
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": []
+    {
+      "id": "page2",
+      "speaker": "npc",
+      "lines": [
+        "Listen carefully."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page3",
+      "speaker": "npc",
+      "lines": [
+        "We stashed the real Director in the underground warehouse. It's at the far end of the Goldenrod Tunnel."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page4",
+      "speaker": "npc",
+      "lines": [
+        "I am a nice guy. I will give you the Basement Key to get to the underground warehouse."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page5",
+      "speaker": "npc",
+      "lines": [
+        "Take it with gratitude!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": [
+              "q.player.tell('&7&oYou received a key to the Underground!');",
+              "q.dialogue.close();"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }

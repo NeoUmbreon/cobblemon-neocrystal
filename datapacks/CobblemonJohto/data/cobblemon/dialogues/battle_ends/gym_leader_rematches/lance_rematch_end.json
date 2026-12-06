@@ -1,144 +1,144 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.run_script('battle_end', 3);",
-        "q.player.add_tag('Lance');",
-        "q.player.tell('&7&oYou got ₽15,000 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 15000');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": "Lance",
-            "face": {
-                "type": "artificial",
-                "modelType": "npc",
-                "identifier": "cobblemon:lance",
-                "isLeftSide": true
-            }
-        }
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.run_script('battle_end', 3);",
+    "q.player.add_tag('Lance');",
+    "q.player.tell('&7&oYou got ₽15,000 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 15000');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": "Lance",
+      "face": {
+        "type": "artificial",
+        "modelType": "npc",
+        "identifier": "cobblemon:lance",
+        "isLeftSide": true
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "...It's over."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
     },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "...It's over."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page2",
-            "speaker": "npc",
-            "lines": [
-                "But it's an odd feeling. I'm not angry that I lost. In fact, I feel happy."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page3",
-            "speaker": "npc",
-            "lines": [
-                "Happy that I witnessed the rise of a great new Champion!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page4",
-            "speaker": "npc",
-            "lines": [
-                "...Whew."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page5",
-            "speaker": "npc",
-            "lines": [
-                {
-                    "type": "expression",
-                    "expression": "'You have become truly powerful, ' + q.player.username + '.'"
-                }
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page6",
-            "speaker": "npc",
-            "lines": [
-                "Your Pokémon have responded to your strong and upstanding nature."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.dialogue.next_page;"
-                    }
-                ]
-            }
-        },
+    {
+      "id": "page2",
+      "speaker": "npc",
+      "lines": [
+        "But it's an odd feeling. I'm not angry that I lost. In fact, I feel happy."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page3",
+      "speaker": "npc",
+      "lines": [
+        "Happy that I witnessed the rise of a great new Champion!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "page4",
+      "speaker": "npc",
+      "lines": [
+        "...Whew."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page5",
+      "speaker": "npc",
+      "lines": [
         {
           "type": "expression",
           "expression": "'You have become truly powerful, ' + q.player.username + '.'"
         }
-    ],
-    "escapeAction": [
-        "q.run_script('fade_battle_music');",
-        "q.dialogue.close();"
-    ]
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page6",
+      "speaker": "npc",
+      "lines": [
+        "Your Pokémon have responded to your strong and upstanding nature."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "type": "expression",
+      "expression": "'You have become truly powerful, ' + q.player.username + '.'"
+    }
+  ],
+  "escapeAction": [
+    "q.run_script('fade_battle_music');",
+    "q.dialogue.close();"
+  ]
 }

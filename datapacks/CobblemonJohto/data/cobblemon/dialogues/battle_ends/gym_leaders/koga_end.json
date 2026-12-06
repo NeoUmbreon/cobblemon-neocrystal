@@ -1,47 +1,47 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.player.add_tag('Koga');",
-        "q.run_script('battle_end', 3);",
-        "q.player.tell('&7&oYou got ₽5,280 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 5280');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": "Koga",
-            "face": {
-                "type": "artificial",
-                "modelType": "npc",
-                "identifier": "cobblemon:koga",
-                "isLeftSide": true
-            }
-        }
-    },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "Ah!\nYou have proven your worth!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.npc.run_dialogue(q.player, 'koga_end_defeated');"
-                        ]
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": [
-        "q.run_script('fade_battle_music');",
-        "q.dialogue.close();"
-    ]
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.player.add_tag('Koga');",
+    "q.run_script('battle_end', 3);",
+    "q.player.tell('&7&oYou got ₽5,280 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 5280');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": "Koga",
+      "face": {
+        "type": "artificial",
+        "modelType": "npc",
+        "identifier": "cobblemon:koga",
+        "isLeftSide": true
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "Ah!\nYou have proven your worth!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.npc.run_dialogue(q.player, 'koga_end_defeated');"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": [
+    "q.run_script('fade_battle_music');",
+    "q.dialogue.close();"
+  ]
 }

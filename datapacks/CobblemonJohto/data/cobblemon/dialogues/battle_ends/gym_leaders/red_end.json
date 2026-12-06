@@ -1,66 +1,66 @@
 {
-    "initializationAction": [
-        "c.npc.set_chatting();",
-        "q.player.add_tag('Red');",
-        "q.run_script('battle_end', 3);",
-        "q.player.tell('&7&oYou got ₽16,800 for winning!');",
-        "q.run_command('scoreboard players add ' + q.player.username + ' Money 16800');"
-    ],
-    "speakers": {
-        "npc": {
-            "name": "Red",
-            "face": {
-                "type": "artificial",
-                "modelType": "npc",
-                "identifier": "cobblemon:red",
-                "isLeftSide": true
-            }
-        }
+  "initializationAction": [
+    "c.npc.set_chatting();",
+    "q.player.add_tag('Red');",
+    "q.run_script('battle_end', 3);",
+    "q.player.tell('&7&oYou got ₽16,800 for winning!');",
+    "q.run_command('scoreboard players add ' + q.player.username + ' Money 16800');"
+  ],
+  "speakers": {
+    "npc": {
+      "name": "Red",
+      "face": {
+        "type": "artificial",
+        "modelType": "npc",
+        "identifier": "cobblemon:red",
+        "isLeftSide": true
+      }
+    }
+  },
+  "pages": [
+    {
+      "id": "greeting",
+      "speaker": "npc",
+      "lines": [
+        "...!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
     },
-    "pages": [
-        {
-            "id": "greeting",
-            "speaker": "npc",
-            "lines": [
-                "...!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": [
-                            "q.run_script('fade_battle_music');",
-                            "q.dialogue.next_page;"
-                        ]
-                    }
-                ]
-            }
-        },
-        {
-            "id": "page2",
-            "speaker": "npc",
-            "lines": [
-                "..................\n.................."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": [
-                            "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:story/red');",
-                            "q.run_command('execute as ' + q.player.username + ' run title @s title {\"text\":\"The End.\"}');",
-                            "q.dialogue.close();"
-                        ]
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": []
+    {
+      "id": "page2",
+      "speaker": "npc",
+      "lines": [
+        "..................\n.................."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": [
+              "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:story/red');",
+              "q.run_command('execute as ' + q.player.username + ' run title @s title {\"text\":\"The End.\"}');",
+              "q.dialogue.close();"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }
