@@ -30,7 +30,10 @@
           {
             "text": "Close",
             "value": "close",
-            "action": "q.dialogue.close();"
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.close();"
+            ]
           }
         ]
       }
