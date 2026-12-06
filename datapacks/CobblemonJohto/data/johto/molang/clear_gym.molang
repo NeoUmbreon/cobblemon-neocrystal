@@ -19,7 +19,12 @@ t.trainer_ids = q.get_variable(t.gyms, c.arg_1);
 q.is_blank(t.trainer_ids) ? return 0;
 
 for_each(t.id, t.trainer_ids, {
-    q.player.add_tag('defeated.' + t.id);
+    q.set_variable(
+        q.player.data.battle_records,
+        t.id + '_wins',
+        math.max(1, q.get_variable(q.player.data.battle_records, t.id + '_wins'))
+    );
+    q.player.save_data;
 });
 
 return 1;

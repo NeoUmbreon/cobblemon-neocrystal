@@ -20,7 +20,7 @@ for_each(t.entity, t.entities, {
                 v.trainer_id = v.trainer_data.doubles_id != 0 ? v.trainer_data.doubles_id : t.class;
                 !q.is_blank(v.trainer_data.requirements) && !q.run_molang(v.trainer_data.requirements) ? break;
                 !q.is_blank(v.trainer_data.doubles_id) && t.usable_pokemon < 2 ? break;
-                q.player.has_tag('defeated.' + v.trainer_id) ? break;
+                q.get_variable(q.player.data.battle_records, v.trainer_id + '_wins') >= 1 ? break;
 
                 'consult euclid before doing potentially expensive raycast';
                 t.challenge_distance = q.is_blank(v.trainer_data.challenge_distance) ? q.config.default_challenge_distance : v.trainer_data.challenge_distance;
