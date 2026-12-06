@@ -47,6 +47,10 @@ scoreboard players enable @a info
 execute as @a[scores={Info=1..}] run function tools:infolist
 execute as @a[scores={info=1..}] run function tools:infolist
 
+#Runs Money balance command for non-ops
+scoreboard players enable @a balance
+execute as @a[scores={balance=1..}] run function johto:player/balance
+
 #-------------------------------------------------------------------------------------------------------------------------
 #Time-based commands
 
@@ -129,7 +133,7 @@ execute as @a[tag=CyclingMusic,tag=!Cycling] run tag @s remove CyclingMusic
 
 
 #Displays the player's Battle Points or Money if in a shop that uses them
-title @a[team=shops] actionbar ["",{"text":"Your Money Balance: $"},{"score":{"name":"*","objective":"Money"}}]
+title @a[team=shops] actionbar ["",{"text":"Your Money Balance: ₽"},{"score":{"name":"*","objective":"Money"}}]
 title @a[team=battletower] actionbar ["",{"text":"Your Battle Points: "},{"score":{"name":"*","objective":"BattlePoints"}}]
 
 #-------------------------------------------------------------------------------------------------------------------------

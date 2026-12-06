@@ -875,7 +875,8 @@
     "mus_prebattle": 4
   },
   "pokefanjamie": {
-    "mus_prebattle": 4
+    "mus_prebattle": 4,
+    "requirements": "q.npc.world.is_time_of_day('night') && !q.npc.world.is_time_of_day('twilight')"
   },
   "pokefanjoshua": {
     "mus_prebattle": 6

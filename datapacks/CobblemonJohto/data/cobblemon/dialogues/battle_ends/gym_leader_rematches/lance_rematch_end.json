@@ -3,7 +3,7 @@
         "c.npc.set_chatting();",
         "q.run_script('battle_end', 3);",
         "q.player.add_tag('Lance');",
-        "q.player.tell('&7&oYou got $15,000 for winning!');",
+        "q.player.tell('&7&oYou got ₽15,000 for winning!');",
         "q.run_command('scoreboard players add ' + q.player.username + ' Money 15000');"
     ],
     "speakers": {
@@ -133,22 +133,8 @@
             }
         },
         {
-            "id": "page7",
-            "speaker": "npc",
-            "lines": [
-                "As a Trainer, you will continue to grow strong with your Pokémon."
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": "q.dialogue.close;"
-                    }
-                ]
-            }
+          "type": "expression",
+          "expression": "'You have become truly powerful, ' + q.player.username + '.'"
         }
     ],
     "escapeAction": [

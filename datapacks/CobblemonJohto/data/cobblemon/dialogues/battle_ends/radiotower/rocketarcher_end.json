@@ -2,7 +2,7 @@
     "initializationAction": [
         "c.npc.set_chatting();",
         "q.run_script('battle_end', 1);",
-        "q.player.tell('&7&oYou got $3,040 for winning!');",
+        "q.player.tell('&7&oYou got ₽3,040 for winning!');",
         "q.run_command('scoreboard players add ' + q.player.username + ' Money 3040');"
     ],
     "speakers": {
@@ -308,28 +308,204 @@
         },
 
         {
-            "id": "ending",
-            "speaker": "director",
-            "lines": [
-                "I have to get back to my office. See you!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Close",
-                        "value": "close",
-                        "action": [
-                            "q.dialogue.close();",
-                            "q.player.add_tag('Dialogue72');",
-                            "q.run_command('execute as ' + q.player.username + ' run particle cloud 503 55 -271 1 1 1 1 100');",
-                            "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:rocket4');"
-                        ]
-                    }
-                ]
-            }
+          "type": "expression",
+          "expression": "q.player.username + ', thank you!';"
         }
-    ],
-    "escapeAction": []
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page7",
+      "speaker": "director",
+      "lines": [
+        "Your courageous actions have saved Pokémon nationwide."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page8",
+      "speaker": "director",
+      "lines": [
+        "I know it's not much, but please take one of these."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Rainbow Wing",
+            "value": "rainbow",
+            "action": [
+              "q.run_command('execute as ' + q.player.username + ' run function johto:sound/playlocalsfx {sfx:\"keyitem\"}');",
+              "q.run_command('execute as ' + q.player.username + ' run function johto:spawn/rainbowfeather');",
+              "q.player.add_tag('GoldPick');",
+              "q.dialogue.set_page('pickrainbow1');"
+            ]
+          },
+          {
+            "text": "Silver Wing",
+            "value": "silver",
+            "action": [
+              "q.run_command('execute as ' + q.player.username + ' run function johto:sound/playlocalsfx {sfx:\"keyitem\"}');",
+              "q.run_command('execute as ' + q.player.username + ' run function johto:spawn/silverfeather');",
+              "q.player.add_tag('SilverPick');",
+              "q.dialogue.set_page('picksilver1');"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pickrainbow1",
+      "speaker": "director",
+      "lines": [
+        "There used to be a tower right here."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('pickrainbow2');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pickrainbow2",
+      "speaker": "director",
+      "lines": [
+        "When the tower was replaced with the Radio Tower, that Rainbow Wing was found at the top of the tower."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('pickrainbow3');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pickrainbow3",
+      "speaker": "director",
+      "lines": [
+        "I heard from a friend from Cianwood City that you can climb the Bell Tower in Ecruteak City when you have a Rainbow Wing."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('ending');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "picksilver1",
+      "speaker": "director",
+      "lines": [
+        "There used to be a tower right here."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('picksilver2');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "picksilver2",
+      "speaker": "director",
+      "lines": [
+        "When the tower was replaced with the Radio Tower, that Silver Wing was found at the top of the tower."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('picksilver3');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "picksilver3",
+      "speaker": "director",
+      "lines": [
+        "I heard from a friend from Cianwood City that you can go down the cave at Whirl Islands when you have a Silver Wing."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.set_page('ending');"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ending",
+      "speaker": "director",
+      "lines": [
+        "I have to get back to my office. See you!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": [
+              "q.dialogue.close();",
+              "q.player.add_tag('Dialogue72');",
+              "q.run_command('execute as ' + q.player.username + ' run particle cloud 503 55 -271 1 1 1 1 100');",
+              "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:rocket4');"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }

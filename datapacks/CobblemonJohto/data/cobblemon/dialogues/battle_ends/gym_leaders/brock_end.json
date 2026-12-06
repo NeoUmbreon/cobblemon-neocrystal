@@ -4,7 +4,7 @@
         "q.run_script('johto:clear_gym','pewter');",
         "q.player.add_tag('Brock');",
         "q.run_script('battle_end', 2);",
-        "q.player.tell('&7&oYou got $6,240 for winning!');",
+        "q.player.tell('&7&oYou got ₽6,240 for winning!');",
         "q.run_command('scoreboard players add ' + q.player.username + ' Money 6240');"
     ],
     "speakers": {
@@ -146,24 +146,61 @@
                 ]
             }
         },
-        {
-            "id": "loot",
-            "speaker": "none",
-            "lines": [
-                "Obtained the Rock Slide TMs!"
-            ],
-            "input": {
-                "type": "option",
-                "vertical": false,
-                "options": [
-                    {
-                        "text": "Next",
-                        "value": "next",
-                        "action": "q.npc.run_dialogue(q.player, 'brock_end_defeated');"
-                    }
-                ]
-            }
-        }
-    ],
-    "escapeAction": []
+        "I'll give you the move Rock Slide, too."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.dialogue.next_page;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "page5",
+      "speaker": "npc",
+      "lines": [
+        "It can sometimes cause your foe to flinch."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": [
+              "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=!DSSound] run function johto:sound/overwriterecord {track:\"gb/sfx_local/gettm\",duration:70}');",
+              "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=DSSound] run function johto:sound/overwriterecord {track:\"ds/sfx_local/gettm\",duration:70}');",
+              "q.run_command('execute as ' + q.player.username + ' run givetm rockslide 5');",
+              "q.dialogue.next_page;"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "loot",
+      "speaker": "none",
+      "lines": [
+        "Obtained the Rock Slide TMs!"
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Next",
+            "value": "next",
+            "action": "q.npc.run_dialogue(q.player, 'brock_end_defeated');"
+          }
+        ]
+      }
+    }
+  ],
+  "escapeAction": []
 }
