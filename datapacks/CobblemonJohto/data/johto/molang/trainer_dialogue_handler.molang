@@ -13,11 +13,16 @@ t.trainers = q.file.load('data/molang/trainers.json');
 v.trainer_data = q.get_variable(t.trainers, t.class);
 v.trainer_id = v.trainer_data.doubles_id != 0 ? v.trainer_data.doubles_id : t.class;
 
-!q.is_blank(v.trainer_data.requirements) && !q.run_molang(v.trainer_data.requirements) ? return q.npc.run_dialogue(q.player, t.class + '_interaction_fail');
+!q.is_blank(v.trainer_data.requirements) && !q.run_molang(v.trainer_data.requirements) ?
+    return q.npc.run_dialogue(q.player, t.class + '_interaction_fail');
 
-(v.trainer_data.no_rematch || !q.player.main_held_item.item.is_of('nether_star')) && q.player.has_tag('defeated.' + v.trainer_id) ? return q.npc.run_dialogue(q.player, t.class + '_end_defeated');
+(q.is_blank(v.trainer_data.rematch_condition) || !q.run_molang(v.trainer_data.rematch_condition))
+&& (v.trainer_data.no_vsseeker || !q.player.main_held_item.item.is_of('nether_star'))
+&& q.get_variable(q.player.data.battle_records, v.trainer_id + '_wins') >= 1 ?
+    return q.npc.run_dialogue(q.player, t.class + '_end_defeated');
 
-!q.player.party.has_usable_pokemon ? return q.player.tell('&7&oYou have no usable Pokémon!');
+!q.player.party.has_usable_pokemon ?
+    return q.player.tell('&7&oYou have no usable Pokémon!');
 
 !q.is_blank(v.trainer_data.doubles_id) ? {
     for_each(t.pokemon, q.player.party.pokemon, {
@@ -27,5 +32,3 @@ v.trainer_id = v.trainer_data.doubles_id != 0 ? v.trainer_data.doubles_id : t.cl
 };
 
 q.run_script('johto:prebattle_dialogue');
-
-return 1;

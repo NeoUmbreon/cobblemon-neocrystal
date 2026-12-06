@@ -19,7 +19,12 @@ for_each(t.loser, c.scriptable_losers, {
                 q.set_query('player', t.player_winner.player);
 
                 t.trainer_id = t.trainer_data.doubles_id != 0 ? t.trainer_data.doubles_id : t.class;
-                q.player.add_tag('defeated.' + t.trainer_id);
+                q.set_variable(
+                    q.player.data.battle_records,
+                    t.trainer_id + '_wins',
+                    q.get_variable(q.player.data.battle_records, t.trainer_id + '_wins') + 1
+                );
+                q.player.save_data;
                 q.npc.run_dialogue(q.player, t.trainer_id + '_end');
             });
         };
@@ -36,6 +41,13 @@ for_each(t.winner, c.scriptable_winners, {
             for_each(t.player_loser, c.player_losers, {
                 q.set_query('player', t.player_loser.player);
 
+                t.trainer_id = t.trainer_data.doubles_id != 0 ? t.trainer_data.doubles_id : t.class;
+                q.set_variable(
+                    q.player.data.battle_records,
+                    t.trainer_id + '_losses',
+                    q.get_variable(q.player.data.battle_records, t.trainer_id + '_losses') + 1
+                );
+                q.player.save_data;
                 q.run_script('cobblemon:generic_forfeit');
             });
         };
