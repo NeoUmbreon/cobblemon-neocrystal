@@ -133,8 +133,22 @@
       }
     },
     {
-      "type": "expression",
-      "expression": "'You have become truly powerful, ' + q.player.username + '.'"
+      "id": "page7",
+      "speaker": "npc",
+      "lines": [
+        "As a Trainer, you will continue to grow strong with your Pokémon."
+      ],
+      "input": {
+        "type": "option",
+        "vertical": false,
+        "options": [
+          {
+            "text": "Close",
+            "value": "close",
+            "action": "q.dialogue.close;"
+          }
+        ]
+      }
     }
   ],
   "escapeAction": [
