@@ -1,4 +1,4 @@
-# johto-cobblemon
+# Cobblemon NeoCrystal
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-green)
 ![Cobblemon](https://img.shields.io/badge/Cobblemon-Modrinth-red?logo=modrinth)
 
@@ -12,59 +12,56 @@ This is an overhaul of Jond's [Cobblemon Johto](https://www.curseforge.com/minec
 ## Features
 
 ### Audio
-- Includes both Game Boy and DS sound modes
-    - Sound preference is per-player and can be toggled at any time
-- Game Boy music is edited to loop seamlessly* instead of fading out
-    - Seamlessness not guaranteed; Minecraft audio is finicky :(
-- Replaced the audio resource pack with higher-quality files
-- Reworked many sound events to be global
-    - You can now hear other players enter/exit buildings, use escape ropes, cut trees, etc
-- Added new sound events/music tracks
-    - Music examples: Pokemon Center, evolving a Pokemon, key dialogues
-    - SFX examples: field moves like Fly and Rock Smash, leveling up, receiving items
+- Includes both Game Boy and DS sound modes, in one resource pack
+    - Sound mode is per-player and can be toggled at any time
+- Game Boy music is edited to loop seamlessly[^seamlessness-disclaimer] instead of fading out
+- Higher-quality audio files
+- Global sound events
+    - Hear other players enter/exit buildings, use escape ropes, cut trees, etc
+- Added new/missing sound events & music tracks
 
 ### Battle
-- Trainers spot you for battle from a distance!
-    - Boss trainers like Gym Leaders do not
-- Double battles
-- Trainers are no longer rebattleable
-    - Trainers that *should* be rebattleable still are (Pokemon League, Gym Leader rematches, Red)
+- Trainers can spot you for battle from a distance!
+- Double battles for applicable trainers
+- A proper rematch system with the VS Seeker
 - Trainer battles prevent you from running away
-- Game progression changes
-    - Progression of first 3 Gyms is Azalea -> Goldenrod -> Violet
-    - Sprout Tower is mandatory
 
 ### Challenge Mode
-- Optional; heavily inspired by [Lunatic Crystal](https://www.pokecommunity.com/threads/pokemon-lunatic-crystal-v1-7.525483/)
 - Level curve has been adjusted to reach level 100
-    - Affects both trainers' and wild Pokemon's levels
 - Harder trainer battles
     - All trainers have custom teams
     - Gym Leaders and important trainers have custom movesets, held items, and stats
+- Game progression changes
+    - Progression of first 3 Gyms is Azalea -> Goldenrod -> Violet
+- Completely optional, and [enforced by the server](#server-enforced-map-specific-settings-eg-challenge-mode)
+- Heavily inspired by [Lunatic Crystal](https://www.pokecommunity.com/threads/pokemon-lunatic-crystal-v1-7.525483/)
 
-### Other Features
-- TMs
-- Enhanced Safari Zone:
+### Other Features & Changes
+- Enhanced Safari Zone
     - Multiplayer!
     - Faster generation & teardown
-- Reworked Battle Tower:
+- Reworked Battle Tower
+    - Multiplayer!!
     - Multiple battle formats: singles, doubles, triples, multi with NPC or player partners
-    - Multiple rooms
-    - Accurate-to-cart mechanics
+    - Multiple available battle rooms
+    - More accurate mechanics to Gen 4
 - Updated Trainer skins, courtesy of [Skycrafts](https://www.planetminecraft.com/member/skycrafts/)
-- Updated Trainer dialogue
-- Re-implemented missing quests/events
-- Dynamic Surfing music
-    - Instead of playing by area, it plays whenever you are riding a Pokemon that is in water
+- More accurate Trainer dialogue
+- Improved in-game trade NPCs
+- Updated shopkeepers with improved dialogue flow and updated stock
+- More accurate spawn data
+- Move tutors
+- Re-implemented missing quests/events from HGSS
+- Whiteout deducts money and is enabled by default
+- Detection-based Surfing music
 - Bicycle music no longer overwrites all other music
-- Whiteout enabled by default
 - Reworked Game Corner slot machines
 - Particles are displayed above uncollected item pickups
 
 ### Fixes
 - Many minor bugfixes, optimizations, and consistency improvements
     - Like a lot, too many to list
-        - No really
+        - We promise
 
 
 ## Prerequisites
@@ -80,11 +77,11 @@ This is an overhaul of Jond's [Cobblemon Johto](https://www.curseforge.com/minec
 
 **Recommended**
 - [AllTheMons](https://modrinth.com/datapack/allthemons/versions?g=1.21.1)
-    - Adds many models that are missing from Cobblemon.
+    - Adds many models that are missing from Cobblemon, and improves upon many more.
     - **Delete these folders**: `data/special_spawn`, `data/cobblemon/spawn_pool_world`
 - [Fix Cobblemon Pokemon Experience](https://modrinth.com/mod/fix-cobblemon-pokemon-experience/versions?g=1.21.1)
     - Applies experience gain at defeat instead of end-of-battle.
-- A Backpack or TM case mod
+- A Backpack or TM case mod of your choice
     - Without one, you will struggle with inventory space.
 
 ### World
@@ -111,14 +108,14 @@ This is an overhaul of Jond's [Cobblemon Johto](https://www.curseforge.com/minec
 
 #### Music Pack
 > [!NOTE]
-> This replaces the original "Cobblemon Johto Music Pack".  
+> This *replaces* the original "Cobblemon Johto Music Pack".  
 > The original is not required, and will not function with this datapack loaded.  
 
 1. Download `CobblemonJohtoMusicPack.zip` from [here](https://www.github.com/spacky1/cobblemon-johto-music-pack/releases/tag/nightly).
 2. Copy/move the `.zip` file into your `resourcepacks` folder.
 3. In Minecraft, enable the resource pack named `CobblemonJohtoMusicPack`.
 
-#### Map-specific settings (e.g. challenge mode)
+#### Server-enforced map-specific settings (e.g. challenge mode)
 - Run this command: `/opendialogue config @s`
 
 #### Running this on a dedicated server?
@@ -140,3 +137,5 @@ resource-pack=https://github.com/NeoUmbreon/johto-cobblemon/releases/download/ni
 ![image](.github/images/ludicolo.jpg)
 
 > Ludicolo not included. Use only as directed. Contains small parts - not suitable for children under 1 year of age. Subject to change without notice. User assumes full responsibility. Do not drive or operate machinery while playing. If rash, irritation, redness, or swelling occurs, discontinue usage. Warranty void if seal is broken. Pokémon only available while supplies last.
+
+[^seamlessness-disclaimer]: Seamlessness not guaranteed; Minecraft audio via commands is finicky :(
