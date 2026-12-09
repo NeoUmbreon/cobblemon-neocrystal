@@ -78,7 +78,7 @@ This is an overhaul of Jond's [Cobblemon Johto](https://www.curseforge.com/minec
 **Recommended**
 - [AllTheMons](https://modrinth.com/datapack/allthemons/versions?g=1.21.1)
     - Adds many models that are missing from Cobblemon, and improves upon many more.
-    - **Delete these folders**: `data/special_spawn`, `data/cobblemon/spawn_pool_world`
+    - For the simplest install and compatibility reasons[^atm-note], we recommend the mod ***instead*** of the datapack
 - [Fix Cobblemon Pokemon Experience](https://modrinth.com/mod/fix-cobblemon-pokemon-experience/versions?g=1.21.1)
     - Applies experience gain at defeat instead of end-of-battle.
 - A Backpack or TM case mod of your choice
@@ -139,3 +139,8 @@ resource-pack=https://github.com/NeoUmbreon/johto-cobblemon/releases/download/ni
 > Ludicolo not included. Use only as directed. Contains small parts - not suitable for children under 1 year of age. Subject to change without notice. User assumes full responsibility. Do not drive or operate machinery while playing. If rash, irritation, redness, or swelling occurs, discontinue usage. Warranty void if seal is broken. Pokémon only available while supplies last.
 
 [^seamlessness-disclaimer]: Seamlessness not guaranteed; Minecraft audio via commands is finicky :(
+[^atm-note]: AllTheMons adds spawns that are incompatible with ours.  
+We disable all spawns other than ours, but for this to work, they must be loaded BEFORE our datapack. Using the mod version of ATM resolves this automatically.  
+If you want to use the datapack instead of the mod, you must either:  
+a) ensure the ATM datapack is loaded before ours  
+b) delete the `data/special_spawn` and `data/cobblemon/spawn_pool_world` folders from ATM
