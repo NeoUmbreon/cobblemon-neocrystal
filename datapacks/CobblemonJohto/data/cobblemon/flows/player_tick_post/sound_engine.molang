@@ -46,13 +46,6 @@ t.sound_data.lock_until > 0 ? {
         q.run_script('play_music', t.sound_data.requested_track, t.sound_data.requested_priority);
     };
 } : {
-    'intro done, goto loop';
-    t.sound_data.intro_end > 0 && t.time >= t.sound_data.intro_end ? {
-        q.player.tell('&5LOOP Δ&7 ' + t.sound_data.current_track + '&r ' + (t.time - t.sound_data.intro_end - 25) + 'ms');
-        !q.player.has_tag('RadioOff') ? q.player.battle_music(t.sound_data.current_track);
-        t.sound_data.intro_end = 0;
-    };
-
     t.sound_data.oneshot_end > 0 && t.time >= t.sound_data.oneshot_end ? {
         q.player.battle_music('0'); 'instantly stop music';
         t.sound_data.lock_until = t.time + t.sound_data.oneshot_delay;
@@ -63,11 +56,8 @@ t.sound_data.lock_until > 0 ? {
     'LIMITATION: actual volume interpolation is hardcoded to 3s in stop_battle_music';
     'if fade time becomes a parameter, rewrite this to decouple fade from e2e delay and interpolate the loop volume';
     t.sound_data.requested_track != 0 || t.sound_data.fade_ms != 0 ? {
-        'if intro is about to progress into loop, defer so that the loop does not overwrite the fade';
-        t.sound_data.intro_end == 0 || t.sound_data.intro_end > t.time + t.sound_data.fade_ms ? {
-            q.player.stop_battle_music;
-            t.sound_data.lock_until = q.is_blank(t.sound_data.current_track) ? t.time : t.time + t.sound_data.fade_ms;
-            t.sound_data.fade_ms = 0;
-        };
+        q.player.stop_battle_music;
+        t.sound_data.lock_until = q.is_blank(t.sound_data.current_track) ? t.time : t.time + t.sound_data.fade_ms;
+        t.sound_data.fade_ms = 0;
     };
 };
