@@ -1,7 +1,7 @@
 #-----------------------------------------------------------------------------------------------------BATTLE------------------------------------------------------------------------------------------------------
 
 #Auto-battle detection
-execute as @a[scores={BattleStart=0,BattleCD=0},tag=!InDialogue] run runmolangscript johto:detect_trainers @s
+execute as @a[scores={BattleCD=0},tag=!InDialogue] run runmolangscript johto:detect_trainers @s
 
 #--------------------------------------------------------------------------------------------------GENERAL WORLD---------------------------------------------------------------------------------------------------
 
@@ -34,13 +34,18 @@ execute as @a[x=-2196,y=63,z=-547,dx=5,dy=7,dz=17,tag=!Cycling] run opendialogue
 execute as @a[x=-2196,y=63,z=-547,dx=5,dy=7,dz=17,tag=!Cycling] at @s run tp @s ~-5 ~ ~
 
 #------------------------------------------------------------------------------------------------------MUSIC-------------------------------------------------------------------------------------------------------
+# Tracks player around map checking for new areas or music
+execute as @a[scores={TalkTime=0}] at @s run function johto:world/musictitles
+
+# Detects if player has switched the slot of their radio, and refreshes their sound if so
+execute as @a[tag=!RadioOff] at @s run function johto:world/switchradiostation
 
 #Surfing
 #-------------------------
 
 #Remove Surfing tag and refresh music if player dismounts or mount hasn't been in the water (SurfingCD reached 0)
 scoreboard players set @a[tag=Surfing,predicate=!johto:riding] SurfingCD 0
-execute as @a[scores={SurfingCD=0,BattleStart=0},tag=Surfing] run function johto:tools/forceclick
+execute as @a[scores={SurfingCD=0},tag=Surfing] run runmolang "q.run_script('request_music_change', 0, 1, 2000)" @s
 tag @a[scores={SurfingCD=0},tag=Surfing] remove Surfing
 
 #Detection hysteresis
@@ -48,21 +53,7 @@ scoreboard players remove @a[scores={SurfingCD=1..}] SurfingCD 1
 scoreboard players set @a[predicate=johto:surfing] SurfingCD 30
 
 #Add Surfing tag to newly surfing players and refresh music
-execute as @a[scores={SurfingCD=30,BattleStart=0},tag=!Surfing] run function johto:tools/forceclick
+execute as @a[scores={SurfingCD=30},tag=!Surfing] run runmolang "q.run_script('request_music_change', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/misc/surf', 1, 2000)" @s
 tag @a[scores={SurfingCD=30},tag=!Surfing] add Surfing
 
 #-------------------------
-
-#Battle endings
-execute as @a[scores={BattleEnd=1..},tag=!Overwrite] run function johto:triggers/battles/battleend
-
-#Radio
-execute as @a[tag=!RadioOff,scores={MusicCooldown=0},tag=DSSound] at @s run function johto:sound/dsradioloop
-execute as @a[tag=!RadioOff,scores={MusicCooldown=0,MusicLoop=0},tag=!DSSound] at @s run function johto:sound/gbradiointro
-execute as @a[tag=!RadioOff,scores={MusicCooldown=0,MusicLoop=1..},tag=!DSSound] at @s run function johto:sound/gbradioloop
-
-#Removes a MusicCooldown score each tick if present
-scoreboard players remove @a[scores={MusicCooldown=1..}] MusicCooldown 1
-
-#Removes forceclick prevention tag
-tag @a[tag=Overwrite,scores={MusicCooldown=0}] remove Overwrite

@@ -2,8 +2,7 @@
   "initializationAction": [
     "c.npc.set_chatting();",
     "q.player.add_tag('Dialogue68');",
-    "q.run_command('scoreboard players set ' + q.player.username + ' BattleEnd 1');",
-    "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 5');",
+    "q.run_script('battle_end', 1);",
     "q.player.tell('&7&oYou got ₽2,176 for winning!');",
     "q.run_command('scoreboard players add ' + q.player.username + ' Money 2176');"
   ],
@@ -68,7 +67,10 @@
           {
             "text": "Next",
             "value": "next",
-            "action": "q.dialogue.next_page;"
+            "action": [
+              "q.run_script('request_dialogue_music', '/npc/rival2');",
+              "q.dialogue.next_page;"
+            ]
           }
         ]
       }
@@ -195,8 +197,7 @@
             "text": "Close",
             "value": "close",
             "action": [
-              "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 0');",
-              "q.run_command('execute as ' + q.player.username + ' run function johto:tools/forceclick');",
+              "q.run_script('fade_dialogue_music');",
               "q.dialogue.close();",
               "q.run_command('scoreboard players set ' + q.player.username + ' TriggerCommand 96');"
             ]

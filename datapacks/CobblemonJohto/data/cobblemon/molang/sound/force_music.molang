@@ -1,0 +1,2 @@
+'high prio, intended to be broken out of by directly setting `fade_ms`';
+q.run_script('play_music', c.arg_1, 9);
