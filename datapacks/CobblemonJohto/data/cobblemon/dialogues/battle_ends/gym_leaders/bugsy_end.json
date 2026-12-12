@@ -74,12 +74,12 @@
         "vertical": false,
         "options": [
           {
-            "text": "Close",
-            "value": "close",
+            "text": "Next",
+            "value": "next",
             "action": [
               "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/getbadge');",
               "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:badges/badge2');",
-              "q.dialogue.close();"
+              "q.dialogue.next_page;"
             ]
           }
         ]
