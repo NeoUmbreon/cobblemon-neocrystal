@@ -23,7 +23,7 @@
             "speaker": "npc",
             "lines": [
                 "Wow!",
-                "You got me both of them."
+                "You got me my boss's Farfetch'd."
             ],
             "input": {
                 "type": "option",

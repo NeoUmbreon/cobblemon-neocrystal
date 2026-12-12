@@ -74,7 +74,7 @@ CHALLENGE_SPAWNS_OUT_DIR = (
 
 SPAWN_LEVEL_RATIO = 0.80
 SKIP_SPAWN_DIRS = {"safari_zone", "special"}
-SKIP_BUCKETS = {"sound", "swarm"}
+SKIP_BUCKETS = {"swarm"}
 
 # Checked in order against each spawn's id, context, and presets
 ENCOUNTER_RULES = [
