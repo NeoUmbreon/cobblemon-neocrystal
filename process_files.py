@@ -7,6 +7,7 @@ import os
 import time
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import math
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 
@@ -51,6 +52,101 @@ KANTO_FOLDERS = {
     "pewtergym","ceruleangym","vermiliongym","celadongym",
     "fuchsiagym","saffrongym","cinnabargym",
     "seafoamislands","pokemonmansion","viridianforest"
+}
+
+SPAWNS_SRC_DIR = (
+    PROJECT_ROOT
+    / "datapacks"
+    / "CobblemonJohto"
+    / "data"
+    / "cobblemon"
+    / "spawn_pool_world"
+)
+
+CHALLENGE_SPAWNS_OUT_DIR = (
+    PROJECT_ROOT
+    / "datapacks"
+    / "CobblemonJohtoChallengeSpawns"
+    / "data"
+    / "cobblemon"
+    / "spawn_pool_world"
+)
+
+SPAWN_LEVEL_RATIO = 0.80
+SKIP_SPAWN_DIRS = {"safari_zone", "special"}
+SKIP_BUCKETS = {"sound", "swarm"}
+
+# Checked in order against each spawn's id, context, and presets
+ENCOUNTER_RULES = [
+    ("sound", ("sound_active",)),
+    ("swarm", ("swarm_active",)),
+    ("old_rod", ("old_rod",)),
+    ("good_rod", ("good_rod",)),
+    ("super_rod", ("super_rod",)),
+    ("surf", ("surf",)),
+    ("grass", ("grass", "indoor", "grounded")),
+]
+
+ROD_LEVEL_INCREASE = {
+    "old_rod": 5,    # Level 15 - Route 32
+    "good_rod": 10,  # Level 30 - Olivine City
+    "super_rod": 15, # Level 55 - Route 12 (Kanto)
+}
+
+# spawn filename; (trainer folder, level offset)
+GRASS_AREA_FALLBACKS = {
+    "route_29": ("route30", -2),
+    "route_46": ("route30", -2),
+    "dark_cave_route_31_side": ("route31", -1),
+    "sprout_tower_2f": ("sprouttower", 0),
+    "ruins_of_alph_underground_hall": ("route32", -3),
+    "union_cave_1f": ("route32", 0),
+    "union_cave_b1f": ("route32", 2),
+    "union_cave_b2f": ("unioncave", 0),
+    "slowpoke_well_b1f": ("slowpokewell", 0),
+    "slowpoke_well_b2f": ("unioncave", 0),
+    "burned_tower_1f": ("route37", 1),
+    "burned_tower_b1f": ("route37", 2),
+    "cliff_cave": ("route47", -2),
+    "route_48": ("route47", 0),
+    "mount_mortar_1f_entrance": ("route42", 0),
+    "mount_mortar_1f_back": ("route42", 0),
+    "mount_mortar_b1f": ("route42", 2),
+    "mount_mortar_2f": ("mtmortar", 0),
+    "ice_path_b1f": ("route44", 0),
+    "ice_path_b3f": ("route44", 1),
+    "blackthorn": ("route45", 0),
+    "dark_cave_route_45_side": ("route45", 0),
+    "bell_tower_2f": ("radiotower", 0),
+    "whirl_islands_1f": ("radiotower", -1),
+    "whirl_islands_b1f": ("radiotower", 0),
+    "whirl_islands_b2f": ("radiotower", 1),
+    "tohjo_falls": ("route27", -2),
+    "victory_road_1f": ("route26", 2),
+}
+SURF_AREA_FALLBACKS = {
+    "new_bark": ("route30", -2),
+    "cherrygrove": ("route30", -1),
+    "dark_cave_route_31_side": ("route31", -1),
+    "violet": ("route31", 0),
+    "ruins_of_alph": ("route31", 0),
+    "union_cave_1f": ("route32", 0),
+    "union_cave_b1f": ("route32", 2),
+    "union_cave_b2f": ("unioncave", 0),
+    "slowpoke_well_b1f": ("slowpokewell", 0),
+    "slowpoke_well_b2f": ("unioncave", 0),
+    "ecruteak": ("route37", 0),
+    "olivine": ("route39", 0),
+    "cianwood": ("cianwoodgym", 0),
+    "cliff_edge_gate": ("route47", -2),
+    "mount_mortar_1f_entrance": ("route42", 0),
+    "mount_mortar_b1f": ("route42", 2),
+    "mount_mortar_2f": ("mtmortar", 0),
+    "blackthorn": ("route45", 0),
+    "dark_cave_route_45_side": ("route45", 0),
+    "whirl_islands_1f": ("radiotower", -1),
+    "whirl_islands_b2f": ("radiotower", 1),
+    "tohjo_falls": ("route27", -2),
 }
 
 TEAMS_XLSX_PATH = PROJECT_ROOT / "challengemode_trainers.xlsx"
@@ -188,6 +284,124 @@ def load_excel_teams(valid_items, valid_moves, excel_file):
         teams[trainer]["party"][len(teams[trainer]["party"])] = pokemon
 
     return teams
+
+
+def load_trainer_folder_means(excel_file):
+    """Get average trainer Pokemon level per area"""
+    df = excel_file.parse()
+    levels_by_folder = {}
+
+    for row in df.to_dict("records"):
+        if pd.isna(row["Folder"]) or pd.isna(row["Level"]):
+            continue
+        key = str(row["Folder"]).strip().lower().replace(" ", "")
+        levels_by_folder.setdefault(key, []).append(float(row["Level"]))
+
+    return {folder: sum(levels) / len(levels) for folder, levels in levels_by_folder.items()}
+
+def classify_spawn(spawn: dict) -> str:
+    """Grass, surf, rods, sound, swarm"""
+    parts = [str(spawn.get("id", "")), str(spawn.get("context", ""))]
+    for preset in spawn.get("presets", []):
+        parts.append(str(preset))
+    tags = " ".join(parts).lower()
+
+    for bucket, tokens in ENCOUNTER_RULES:
+        for tok in tokens:
+            if tok in tags:
+                return bucket
+
+    return "other"
+
+def weighted_avg_level(spawns) -> float:
+    """Weighted average level of a list of spawns"""
+    total_weight = 0.0
+    weighted_sum = 0.0
+
+    for spawn in spawns:
+        # Level or level range e.g. "4" or "5-10"
+        bounds = [int(p) for p in str(spawn["level"]).split("-")]
+        midpoint = (bounds[0] + bounds[-1]) / 2.0
+        weight = float(spawn.get("weight", 1.0))
+        weighted_sum += midpoint * weight
+        total_weight += weight
+
+    if total_weight == 0:
+        return 0.0
+    return weighted_sum / total_weight
+
+
+def shift_level(level_val, delta: int) -> str:
+    """Shift a level or level range by delta"""
+    parts = [int(p) for p in str(level_val).split("-")]
+    shifted = [max(1, min(100, p + delta)) for p in parts]
+    if len(shifted) == 1:
+        return str(shifted[0])
+    return f"{shifted[0]}-{max(shifted)}"
+
+def generate_challenge_spawns(folder_means: dict):
+    """Scale wild spawn levels to match challenge trainers and export to separate datapack"""
+    all_fallbacks = list(GRASS_AREA_FALLBACKS.values()) + list(SURF_AREA_FALLBACKS.values())
+    missing = sorted({folder for folder, _ in all_fallbacks if folder not in folder_means})
+    if missing:
+        raise ValueError(f"Fallback trainer folders missing from Excel: {missing}")
+
+    generated = 0
+    skipped = 0
+
+    for src_file in sorted(SPAWNS_SRC_DIR.rglob("*.json")):
+        rel_path = src_file.relative_to(SPAWNS_SRC_DIR)
+        if any(part in SKIP_SPAWN_DIRS for part in rel_path.parts[:-1]):
+            continue
+
+        # Skip if no matching trainer folder in Excel
+        stem = src_file.stem.lower()
+        default_key = stem.replace("_", "")
+        if default_key not in folder_means and stem not in GRASS_AREA_FALLBACKS and stem not in SURF_AREA_FALLBACKS:
+            skipped += 1
+            continue
+
+        with open(src_file, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        # Group spawns by grass, surf, rods
+        buckets = {}
+        for spawn in data.get("spawns", []):
+            if "level" in spawn:
+                bucket = classify_spawn(spawn)
+                buckets.setdefault(bucket, []).append(spawn)
+
+        if not buckets:
+            continue
+
+        for bucket_name, bucket_spawns in buckets.items():
+            if bucket_name in SKIP_BUCKETS:
+                continue
+
+            if bucket_name in ROD_LEVEL_INCREASE:
+                delta = ROD_LEVEL_INCREASE[bucket_name]
+            else:
+                fallbacks = SURF_AREA_FALLBACKS if bucket_name == "surf" else GRASS_AREA_FALLBACKS
+                folder_key, offset = fallbacks.get(stem, (default_key, 0))
+                if folder_key not in folder_means:
+                    continue
+
+                target = math.floor(folder_means[folder_key] * SPAWN_LEVEL_RATIO) + offset
+                delta = max(0, math.floor(target - weighted_avg_level(bucket_spawns)))
+
+            # Shift the whole group up together to reach target avg
+            if delta != 0:
+                for spawn in bucket_spawns:
+                    spawn["level"] = shift_level(spawn["level"], delta)
+
+        out_file = CHALLENGE_SPAWNS_OUT_DIR / rel_path
+        out_file.parent.mkdir(parents=True, exist_ok=True)
+        with open(out_file, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+
+        generated += 1
+
+    return generated, skipped
 
 def load_validation_lists(excel_file):
     df = excel_file.parse("Lists")
@@ -574,7 +788,7 @@ def main():
 
         if not valid_moves:
             raise ValueError("No moves loaded from Lists sheet!")
-        
+
         process_excel_start = time.time()
         excel_teams = load_excel_teams(valid_items, valid_moves, excel_file)
         
@@ -588,6 +802,11 @@ def main():
 
         export_challenge_trainers(excel_teams)
         print(f"Processed {len(excel_teams)} Excel teams in {time.time() - process_excel_start:.2f}s")
+
+        spawn_start = time.time()
+        folder_means = load_trainer_folder_means(excel_file)
+        generated_spawns, skipped_spawns = generate_challenge_spawns(folder_means)
+        print(f"Generated {generated_spawns} challenge spawn files (skipped {skipped_spawns}) in {time.time() - spawn_start:.2f}s")
     else:
         print("Challenge mode disabled, skipping Excel loading")
 
