@@ -44,10 +44,10 @@ execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=
 execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=2}] run runmolang "q.run_script('request_radiostation_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/radio/pokemonlullaby')" @s
 
 # Wednesday - Hoenn Sounds
-execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=3}] run runmolang "q.run_script('request_radiostation_music', 'common/radio/route101')" @s
+execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=3}] run runmolang "q.run_script('request_radiostation_music', 'ds/radio/route101')" @s
 
 # Thursday - Sinnoh Sounds
-execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=4}] run runmolang "q.run_script('request_radiostation_music', 'common/radio/route201')" @s
+execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=4}] run runmolang "q.run_script('request_radiostation_music', 'ds/radio/route201')" @s
 
 # Friday - Pokemon March
 execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=5}] run runmolang "q.run_script('request_radiostation_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/radio/pokemonmarch')" @s
