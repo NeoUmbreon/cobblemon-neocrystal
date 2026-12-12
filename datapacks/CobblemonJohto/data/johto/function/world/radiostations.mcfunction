@@ -66,19 +66,13 @@ execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=
 # Tuesday - Pokemon Lullaby
 execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=2}] run tellraw @s[tag=!PokemonMusicTalk] ["",{"text":"Today's Tuesday! Time to put your Pokémon to sleep with a soothing Pokémon lullaby! ","italic":true},"\u266a\u266b\u266c"]
 
-# Wednesday Pre-NatDex - Pokemon March
-execute as @s[scores={RadioSelect=7,IP=0}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=3}] run tellraw @s[tag=!PokemonMusicTalk] ["",{"text":"Today's Wednesday! Time to put your Pokémon to sleep with a soothing Pokémon lullaby! ","italic":true},"\u266a\u266b\u266c"]
-
 # Wednesday Post-NatDex - Hoenn Sounds
-execute as @s[scores={RadioSelect=7,IP=1..}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=3}] run tellraw @s[tag=!PokemonMusicTalk] ["",{"text":"Wednesday's Pokémon Music is the Hoenn Sound that carries a hint of Hoenn Region taste! The Hoenn music might just lure a bunch of Pokémon to follow you! ","italic":true},"\u266a\u266b\u266c"]
-execute as @s[scores={RadioSelect=7,IP=1..}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=3}] run tag @s add HoennSounds
-
-# Thursday Pre-NatDex - Pokemon Lullaby
-execute as @s[scores={RadioSelect=7,IP=0}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=4}] run tellraw @s[tag=!PokemonMusicTalk] ["",{"text":"Today's Thursday! Time to put your Pokémon to sleep with a soothing Pokémon lullaby! ","italic":true},"\u266a\u266b\u266c"]
+execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=3}] run tellraw @s[tag=!PokemonMusicTalk] ["",{"text":"Wednesday's Pokémon Music is the Hoenn Sound that carries a hint of Hoenn Region taste! The Hoenn music might just lure a bunch of Pokémon to follow you! ","italic":true},"\u266a\u266b\u266c"]
+execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=3}] run tag @s add HoennSounds
 
 # Thursday Post-NatDex - Sinnoh Sounds
-execute as @s[scores={RadioSelect=7,IP=1..}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=4}] run tellraw @s[tag=!PokemonMusicTalk] ["",{"text":"Thursday's Pokémon Music is the Sinnoh Sound that carries a hint of Sinnoh Region atmosphere! The Sinnoh music, the sound of the great land to the north, might just lure a bunch of Pokémon to follow you! ","italic":true},"\u266a\u266b\u266c"]
-execute as @s[scores={RadioSelect=7,IP=1..}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=4}] run tag @s add SinnohSounds
+execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=4}] run tellraw @s[tag=!PokemonMusicTalk] ["",{"text":"Thursday's Pokémon Music is the Sinnoh Sound that carries a hint of Sinnoh Region atmosphere! The Sinnoh music, the sound of the great land to the north, might just lure a bunch of Pokémon to follow you! ","italic":true},"\u266a\u266b\u266c"]
+execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=4}] run tag @s add SinnohSounds
 
 # Friday - Pokemon March
 execute as @s[scores={RadioSelect=7}] if entity @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={WeekdayTrack=5}] run tellraw @s[tag=!PokemonMusicTalk] ["",{"text":"Today's Friday, and you know what that means, right? It means it's time to wake your Pokémon up with a march! ","italic":true},"\u266a\u266b\u266c"]
