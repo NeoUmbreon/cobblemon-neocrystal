@@ -1439,48 +1439,62 @@
     "mus_prebattle": 4
   },
   "twinamy": {
+    "mus_prebattle": 9,
     "doubles_id": "twinsamyandmimi",
     "no_vsseeker": true
   },
   "twinclea": {
+    "mus_prebattle": 9,
     "doubles_id": "twinscleaandgil"
   },
   "twindani": {
+    "mus_prebattle": 9,
     "doubles_id": "twinsdayanddani"
   },
   "twinday": {
+    "mus_prebattle": 9,
     "doubles_id": "twinsdayanddani"
   },
   "twingil": {
+    "mus_prebattle": 9,
     "doubles_id": "twinscleaandgil"
   },
   "twinjo": {
+    "mus_prebattle": 9,
     "doubles_id": "twinsjoandzoe",
     "no_vsseeker": true
   },
   "twinkay": {
+    "mus_prebattle": 9,
     "doubles_id": "twinskayandtia"
   },
   "twinmeg": {
+    "mus_prebattle": 9,
     "doubles_id": "twinsmegandpeg"
   },
   "twinmimi": {
+    "mus_prebattle": 9,
     "doubles_id": "twinsamyandmimi",
     "no_vsseeker": true
   },
   "twinpeg": {
+    "mus_prebattle": 9,
     "doubles_id": "twinsmegandpeg"
   },
   "twintia": {
+    "mus_prebattle": 9,
     "doubles_id": "twinskayandtia"
   },
   "twintil": {
+    "mus_prebattle": 9,
     "doubles_id": "twinstoriandtil"
   },
   "twintori": {
+    "mus_prebattle": 9,
     "doubles_id": "twinstoriandtil"
   },
   "twinzoe": {
+    "mus_prebattle": 9,
     "doubles_id": "twinsjoandzoe",
     "no_vsseeker": true
   },
