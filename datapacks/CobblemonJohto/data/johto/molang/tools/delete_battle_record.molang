@@ -1,0 +1,17 @@
+'pass arg_1 as the trainer you want to remove data for';
+
+!q.entity.is_player && q.player == 0 ? { q.print('Error: delete_battle_record must be called from a player'); return 0 };
+q.player == 0 ? q.set_query('player', q.entity);
+q.is_blank(q.player.data.battle_records) ? { q.player.tell('&cNo battle records found'); return 0 };
+c.arg_1 == 0 ? { q.player.tell('&cYou must pass a trainer ID'); return 0 };
+
+'q.delete_variable does not throw if variable not found in struct; this is just for feedback';
+q.get_variable(q.player.data.battle_records, c.arg_1 + '_wins') != 0
+|| q.get_variable(q.player.data.battle_records, c.arg_1 + '_losses') != 0 ? {
+    q.delete_variable(q.player.data.battle_records, c.arg_1 + '_wins');
+    q.delete_variable(q.player.data.battle_records, c.arg_1 + '_losses');
+    q.player.save_data;
+    q.player.tell('&7Deleted battle record for &3' + c.arg_1);
+} : {
+    q.player.tell('&cNo record found for ' + c.arg_1);
+};
