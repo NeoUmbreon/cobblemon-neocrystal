@@ -1,0 +1,9 @@
+'pop latest stash: /runmolangscript johto:pop_stash';
+'to pop stash from specific index, instead use /runmolang and q.run_script; pass arg_1 as index';
+
+t.return = q.run_script('johto:apply_stash', c.arg_1);
+t.return != 1 ? {
+    return t.return;
+} : {
+    q.run_script('johto:drop_stash', c.arg_1);
+};

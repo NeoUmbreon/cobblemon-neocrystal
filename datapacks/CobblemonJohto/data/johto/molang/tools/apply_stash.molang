@@ -10,7 +10,7 @@ q.length(q.player.data.party_stashes) == 0 ? { q.player.tell('Error: no parties 
 t.index = c.arg_1;
 !q.is_int(t.index) ? return 'Error: bad index';
 q.set_query('stash', q.player.data.party_stashes.[t.index]);
-q.stash == 0 ? { return 'Error: no stashed party found at index ' + t.index };
+q.stash == 0 ? { q.player.tell('Error: no stashed party found at index ' + t.index); return 0 };
 
 'validate every stored pokemon exists before mutating anything';
 q.set_query('party', q.stash.party);
@@ -49,5 +49,5 @@ for_each(t.entry, q.party, {
     q.player.party.set_pokemon(t.entry.index, t.pokemon);
 });
 
-q.player.tell('Applied stashed party: '+q.stash.name);
+q.player.tell('&7Applied stashed party &6#' + t.index + '&7: &3' + q.stash.name);
 return 1;
