@@ -57,7 +57,15 @@ math.clamp(q.length(t.trainer.party), 1, 6) != q.length(t.rct_trainer.team) ? {
 };
 
 'write data to per-player file';
-!q.is_blank(t.trainer.ai.type) ? { t.rct_trainer.ai = t.trainer.ai };
+t.rct_trainer.ai.type = t.trainer.ai.type != 0 ? t.trainer.ai.type : 'rct';
+!q.is_blank(t.trainer.ai.data) ? { t.rct_trainer.ai.data = t.trainer.ai.data };
+t.rct_trainer.ai.type == 'rct' ? {
+    q.is_blank(t.rct_trainer.ai.data) ? {
+        t.rct_trainer.ai.data.temp = 0;
+        q.delete_variables(t.rct_trainer.ai.data);
+    };
+    q.set_variable(t.rct_trainer.ai.data, 'maxSelectMargin', 0.01);
+};
 q.length(t.trainer.bag) != 0 ? {
     t.rct_trainer.bag = q.array;
     for_each(t.raw_bag, t.trainer.bag, { q.append(t.rct_trainer.bag, t.raw_bag); });
