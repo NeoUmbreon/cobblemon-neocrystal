@@ -4,13 +4,13 @@
 'if no parties in stash, error';
 !q.entity.is_player && q.player == 0 ? { q.print('Error: apply_stash must be called from a player'); return 0 };
 q.player == 0 ? q.set_query('player', q.entity);
-q.length(q.player.data.party_stashes) == 0 ? { q.player.tell('Error: no parties in stash'); return 0 };
+q.length(q.player.data.party_stashes) == 0 ? { q.player.tell('&cNo parties in stash'); return 0 };
 
 'parse args';
 t.index = c.arg_1;
 !q.is_int(t.index) ? return 'Error: bad index';
 q.set_query('stash', q.player.data.party_stashes.[t.index]);
-q.stash == 0 ? { return 'Error: no stashed party found at index ' + t.index };
+q.stash == 0 ? { q.player.tell('&cNo stashed party found at index ' + t.index); return 0 };
 
 'validate every stored pokemon exists before mutating anything';
 q.set_query('party', q.stash.party);
@@ -20,8 +20,8 @@ for_each(t.entry, q.party, {
     t.pokemon_party == 0 && t.pokemon_pc == 0 ? { t.pokemon_not_found = 1; break };
     t.pokemon_party != 0 && t.pokemon_pc != 0 ? { t.duplicate_pokemon = 1; break };
 });
-t.pokemon_not_found ? { q.player.tell('Error: No Pokemon found with uuid ' + t.entry.id); return 0 };
-t.duplicate_pokemon ? { q.player.tell('Error: Found duplicate Pokemon with uuid ' + t.entry.id); return 0 };
+t.pokemon_not_found ? { q.player.tell('&cNo Pokemon found with uuid ' + t.entry.id); return 0 };
+t.duplicate_pokemon ? { q.player.tell('&cFound duplicate Pokemon with uuid ' + t.entry.id); return 0 };
 
 'move all pokemon from party to pc so we can set_pokemon directly into party slots';
 t.i = 0;
@@ -49,5 +49,5 @@ for_each(t.entry, q.party, {
     q.player.party.set_pokemon(t.entry.index, t.pokemon);
 });
 
-q.player.tell('Applied stashed party: '+q.stash.name);
+q.player.tell('&7Applied stashed party &6#' + t.index + '&7: &3' + q.stash.name);
 return 1;

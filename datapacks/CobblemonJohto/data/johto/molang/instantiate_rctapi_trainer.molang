@@ -39,6 +39,7 @@ for_each(t.raw_data, t.trainer.party, {
     t.raw_data.gender != 0 ? { t.pokemon_out.gender = t.raw_data.gender };
     t.pokemon_out.nature = ( t.raw_data.nature != 0 ? t.raw_data.nature : q.random('hardy','docile','bashful','quirky','serious') );
     t.pokemon_out.ability = ( t.raw_data.ability != 0 ? t.raw_data.ability : q.pokemon_in.ability );
+    q.length(t.raw_data.ivs) != 0 ? { t.pokemon_out.ivs = t.raw_data.ivs };
     t.raw_data.ivs != 0 && q.is_int(t.raw_data.ivs) ? { t.pokemon_out.ivs.hp = 0; for_each(t.stat, q.array('hp','atk','def','spa','spd','spe'), { q.set_variable(t.pokemon_out.ivs, t.stat, t.raw_data.ivs); }); };
     q.length(t.raw_data.evs) != 0 ? { t.pokemon_out.evs = t.raw_data.evs };
     t.raw_data.helditem != 0 ? { q.set_variable(t.pokemon_out, 'heldItem', t.raw_data.helditem) };
@@ -56,7 +57,15 @@ math.clamp(q.length(t.trainer.party), 1, 6) != q.length(t.rct_trainer.team) ? {
 };
 
 'write data to per-player file';
-!q.is_blank(t.trainer.ai.type) ? { t.rct_trainer.ai = t.trainer.ai };
+t.rct_trainer.ai.type = t.trainer.ai.type != 0 ? t.trainer.ai.type : 'rct';
+!q.is_blank(t.trainer.ai.data) ? { t.rct_trainer.ai.data = t.trainer.ai.data };
+t.rct_trainer.ai.type == 'rct' ? {
+    q.is_blank(t.rct_trainer.ai.data) ? {
+        t.rct_trainer.ai.data.temp = 0;
+        q.delete_variables(t.rct_trainer.ai.data);
+    };
+    q.set_variable(t.rct_trainer.ai.data, 'maxSelectMargin', 0.01);
+};
 q.length(t.trainer.bag) != 0 ? {
     t.rct_trainer.bag = q.array;
     for_each(t.raw_bag, t.trainer.bag, { q.append(t.rct_trainer.bag, t.raw_bag); });

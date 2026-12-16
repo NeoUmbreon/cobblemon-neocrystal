@@ -51,7 +51,7 @@
             "id": "page3",
             "speaker": "npc",
             "lines": [
-                "I think that it must be a grass-type Pokemon"
+                "I think that it must be a grass-type Pokemon."
             ],
             "input": {
                 "type": "option",

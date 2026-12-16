@@ -6,6 +6,9 @@
     "speakers": {
         "none": {
             "name": " "
+        },
+        "challenge_mode": {
+            "name": "Challenge Mode"
         }
     },
     "pages": [
@@ -37,10 +40,9 @@
         },
         {
             "id": "challenge_mode",
-            "speaker": "none",
+            "speaker": "challenge_mode",
             "lines": [
-                "§nChallenge Mode",
-                "Loads custom, more difficult teams for NPC trainers."
+                "Loads higher-level spawns and more difficult teams for NPC trainers."
             ],
             "input": {
                 "type": "option",
@@ -55,6 +57,7 @@
                         "action": [
                             "q.config.challenge_mode_disabled = q.config.challenge_mode_disabled ? false : true;",
                             "q.server.save_data;",
+                            "q.run_command('datapack ' + (q.config.challenge_mode_disabled ? 'disable' : 'enable') + ' \"file/CobblemonJohtoChallengeSpawns\"');",
                             "q.server.broadcast('&7&oChallenge mode ' + (q.config.challenge_mode_disabled ? 'disabled!' : 'enabled!'));",
                             "q.dialogue.set_page('challenge_mode');"
                         ]
