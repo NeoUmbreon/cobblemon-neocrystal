@@ -19,6 +19,10 @@ execute as @s[scores={RadioSelect=5}] unless score @s MusicTitles matches 87 unl
 execute as @s[scores={RadioSelect=5}] run return run runmolang "q.run_script('request_radiostation_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/radio/unown')" @s
 
 # ----------------------------------------------------------------------
+# Slots 3, 4, 6, 7 - Rocket Transmission in Mahogany Town, Lake of Rage, Route 43, Rocket HQ; before clearing Rocket HQ
+execute as @s[scores={RadioSelect=3..7},tag=!Dialogue64] if predicate {condition:"any_of",terms:[{condition:"entity_scores",entity:"this",scores:{"MusicTitles":81}},{condition:"entity_scores",entity:"this",scores:{"MusicTitles":23}},{condition:"entity_scores",entity:"this",scores:{"MusicTitles":313}},{condition:"entity_scores",entity:"this",scores:{"MusicTitles":39}},{condition:"location_check",predicate:{"position":{"x":{"min":-188,"max":-166},"z":{"min":161,"max":181}}}}]} run return run runmolang "q.run_script('request_radiostation_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/radio/transmission')" @s
+
+# ----------------------------------------------------------------------
 # Slots 3, 4, 6, 7 - Team Rocket Takeover, Between Dialogue64-Dialogue72
 execute as @s[scores={RadioSelect=3..7},tag=Dialogue64,tag=!Dialogue72] run return run runmolang "q.run_script('request_radiostation_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/areas/radiotoweroccupied')" @s
 

@@ -26,6 +26,10 @@ execute as @s[scores={RadioSelect=5}] unless score @s MusicTitles matches 87 unl
 execute as @s[scores={RadioSelect=5}] run return run title @s actionbar ["Radio: ",{"text":"Unown Station","obfuscated":true}]
 
 # ----------------------------------------------------------------------
+# Slots 3, 4, 6, 7 - Rocket Transmission in Mahogany Town, Lake of Rage, Route 43, Rocket HQ; before clearing Rocket HQ
+execute as @s[scores={RadioSelect=3..7},tag=!Dialogue64] if predicate {condition:"any_of",terms:[{condition:"entity_scores",entity:"this",scores:{"MusicTitles":81}},{condition:"entity_scores",entity:"this",scores:{"MusicTitles":23}},{condition:"entity_scores",entity:"this",scores:{"MusicTitles":313}},{condition:"entity_scores",entity:"this",scores:{"MusicTitles":39}},{condition:"location_check",predicate:{"position":{"x":{"min":-188,"max":-166},"z":{"min":161,"max":181}}}}]} run return run title @s actionbar "Radio: Radio Transmission"
+
+# ----------------------------------------------------------------------
 # Slots 3, 4, 6, 7 - Team Rocket Takeover, Between Dialogue64-Dialogue72
 execute as @s[scores={RadioSelect=3..7},tag=Dialogue64,tag=!Dialogue72] run return run tellraw @s ["<Team Rocket> ",{"text":"...Uh... um. Testing! Testing 1, 2, 3... We're the amazing Team Rocket! It's been three years but we've rebuilt the team and restructured! We're proud to announce that we're back! Giovanni! Can you hear this?! ...We finally did it! Where could the boss be, I wonder? I wonder if he heard this announcement...","italic":true}]
 
