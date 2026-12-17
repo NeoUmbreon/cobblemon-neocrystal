@@ -2,8 +2,8 @@
   "initializationAction": [
     "c.npc.set_chatting();",
     "q.run_script('johto:clear_gym','goldenrod');",
-    "q.run_command('scoreboard players set ' + q.player.username + ' BattleEnd 2');",
     "q.player.add_tag('Whitney');",
+    "q.run_script('battle_end', 2);",
     "q.player.tell('&7&oYou got ₽2,280 for winning!');",
     "q.run_command('scoreboard players add ' + q.player.username + ' Money 2280');"
   ],
@@ -35,7 +35,10 @@
           {
             "text": "Next",
             "value": "next",
-            "action": "q.dialogue.next_page;"
+            "action": [
+              "q.run_script('fade_battle_music');",
+              "q.dialogue.next_page;"
+            ]
           }
         ]
       }
@@ -143,13 +146,12 @@
         "vertical": false,
         "options": [
           {
-            "text": "Close",
-            "value": "close",
+            "text": "Next",
+            "value": "next",
             "action": [
-              "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=!DSSound] run function johto:sound/overwriterecord {track:\"gb/sfx_local/getbadge\",duration:99}');",
-              "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=DSSound] run function johto:sound/overwriterecord {track:\"ds/sfx_local/getbadge\",duration:124}');",
+              "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/getbadge');",
               "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:badges/badge3');",
-              "q.dialogue.close();"
+              "q.dialogue.next_page;"
             ]
           }
         ]
@@ -187,8 +189,7 @@
             "text": "Next",
             "value": "next",
             "action": [
-              "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=!DSSound] run function johto:sound/overwriterecord {track:\"gb/sfx_local/gettm\",duration:70}');",
-              "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=DSSound] run function johto:sound/overwriterecord {track:\"ds/sfx_local/gettm\",duration:70}');",
+              "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/gettm');",
               "q.run_command('execute as ' + q.player.username + ' run givetm attract 5');",
               "q.dialogue.next_page;"
             ]

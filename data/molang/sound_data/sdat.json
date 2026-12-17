@@ -1,0 +1,14 @@
+{
+  "ds/misc/evolution": { "oneshot_len": 12000 },
+  "ds/victory/wildpokemon": { "oneshot_len": 13823, "oneshot_delay": 667 },
+  "ds/victory/wildpokemonshort": { "oneshot_len": 1587, "oneshot_delay": 333 },
+  "ds/sfx_local/caughtmon": { "oneshot_len": 3942, "oneshot_delay": 667 },
+  "ds/sfx_local/getbadge": { "oneshot_len": 5194, "oneshot_delay": 667 },
+  "ds/sfx_local/gettm": { "oneshot_len": 3379, "oneshot_delay": 667 },
+  "gb/misc/evolution": { "oneshot_len": 12000 },
+  "gb/sfx_local/caughtmon": { "oneshot_len": 2822, "oneshot_delay": 667 },
+  "gb/sfx_local/getbadge": { "oneshot_len": 3791, "oneshot_delay": 667 },
+  "gb/sfx_local/gettm": { "oneshot_len": 2991, "oneshot_delay": 667 },
+  "gb/victory/wildpokemon": { "oneshot_len": 13840, "oneshot_delay": 667 },
+  "gb/victory/wildpokemonshort": { "oneshot_len": 1570, "oneshot_delay": 333 }
+}

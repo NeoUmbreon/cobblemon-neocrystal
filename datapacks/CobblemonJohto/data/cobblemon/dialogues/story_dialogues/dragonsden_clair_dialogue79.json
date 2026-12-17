@@ -34,12 +34,11 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                            "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=!DSSound] run function johto:sound/overwriterecord {track:\"gb/sfx_local/getbadge\",duration:99}');",
-                            "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=DSSound] run function johto:sound/overwriterecord {track:\"ds/sfx_local/getbadge\",duration:124}');",
+                            "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/getbadge');",
                             "q.run_command('execute as ' + q.player.username + ' run advancement grant @s only johto:badges/badge8');",
                             "q.player.add_tag('Clair');",
                             "q.dialogue.next_page;"
-                    ]
+                        ]
                     }
                 ]
             }
@@ -76,8 +75,7 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                            "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=!DSSound] run function johto:sound/overwriterecord {track:\"gb/sfx_local/gettm\",duration:70}');",
-                            "q.run_command('execute as ' + q.player.username + ' if entity @s[tag=DSSound] run function johto:sound/overwriterecord {track:\"ds/sfx_local/gettm\",duration:70}');",
+                            "q.run_script('play_oneshot_as_music', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/sfx_local/gettm');",
                             "q.run_command('execute as ' + q.player.username + ' run givetm dragonpulse 5');",
                             "q.dialogue.next_page;"
                         ]
@@ -155,8 +153,7 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                            "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 6');",
-                            "q.run_command('execute as ' + q.player.username + ' run function johto:tools/forceclick');",
+                            "q.run_script('request_dialogue_music', '/npc/clair');",
                             "q.dialogue.next_page;"
                         ]
                     }
@@ -195,8 +192,8 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                        "q.dialogue.next_page;"
-                    ]
+                            "q.dialogue.next_page;"
+                        ]
                     }
                 ]
             }
@@ -215,8 +212,8 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                        "q.dialogue.next_page;"
-                    ]
+                            "q.dialogue.next_page;"
+                        ]
                     }
                 ]
             }
@@ -235,8 +232,8 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                        "q.dialogue.next_page;"
-                    ]
+                            "q.dialogue.next_page;"
+                        ]
                     }
                 ]
             }
@@ -255,8 +252,8 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                        "q.dialogue.next_page;"
-                    ]
+                            "q.dialogue.next_page;"
+                        ]
                     }
                 ]
             }
@@ -275,8 +272,8 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                        "q.dialogue.next_page;"
-                    ]
+                            "q.dialogue.next_page;"
+                        ]
                     }
                 ]
             }
@@ -295,8 +292,7 @@
                         "text": "Close",
                         "value": "close",
                         "action": [
-                            "q.run_command('scoreboard players set ' + q.player.username + ' DialogueMusic 0');",
-                            "q.run_command('execute as ' + q.player.username + ' run function johto:tools/forceclick');",
+                            "q.run_script('fade_dialogue_music');",
                             "q.run_command('execute as ' + q.player.username + ' run particle cloud -688 74 540 1 1 1 1 100');",
                             "q.run_command('execute as ' + q.player.username + ' run tp @e[x=-688,y=74,z=540,distance=..3,type=cobblemon:npc] -800 -50000 -280');",
                             "q.player.add_tag('Dialogue79');",

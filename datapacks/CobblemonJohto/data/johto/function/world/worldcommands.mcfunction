@@ -27,13 +27,8 @@ scoreboard players remove @a[scores={BattleCD=1..}] BattleCD 1
 execute if entity @a[x=476,y=46,z=-345,dx=52,dy=7,dz=51,limit=1] run function johto:triggers/undergroundpuzzle/puzzle
 execute if block 477 48 -307 minecraft:stone_button[powered=true] run function johto:triggers/undergroundpuzzle/reset
 
-#Runs gym leader rematches
 #Gym Leader Rematches
 execute as @p[x=-2781,y=64,z=421,distance=..100,tag=AllGyms] unless entity @a[x=-2794,y=63,z=410,dx=26,dy=5,dz=15] run function johto:world/gymrematches/trainers
-
-#tps leaders out if no player nearby can battle them
-execute as @p[x=-2781,y=64,z=421,distance=..100,tag=!AllGyms] unless entity @a[x=-2794,y=63,z=410,dx=26,dy=5,dz=15,scores={BattleStart=1..}] if entity @e[x=-2781,y=63,z=421,dy=3,type=cobblemon:npc] run particle cloud -2781 64 421 1 1 1 0.15 100
-execute as @p[x=-2781,y=64,z=421,distance=..100,tag=!AllGyms] unless entity @a[x=-2794,y=63,z=410,dx=26,dy=5,dz=15,scores={BattleStart=1..}] run tp @e[x=-2781,y=63,z=421,dy=3,type=cobblemon:npc] -800 -50000 -280
 
 #Runs Farfetch'd chasing function
 execute if entity @a[x=513,y=60,z=-793,dx=187,dy=10,dz=228] run function johto:world/farfetchd
@@ -68,10 +63,6 @@ tag @e[x=-799,y=64,z=-284,dy=3,type=armor_stand,scores={DayTime=..1000},tag=Dail
 
 #-------------------------------------------------------------------------------------------------------------------------
 #Runs HMs/Important Items
-
-#MusicTitles function, tracks player around map checking for new areas or music
-execute as @a[scores={TalkTime=0}] at @s run function johto:world/musictitles
-
 
 #Fly Map Refresh
 execute as @a[x=1169,y=252,z=619,distance=..40] run function johto:hms/flymap
@@ -123,10 +114,10 @@ execute as @a[scores={click=1..},nbt={SelectedItem:{components:{"minecraft:custo
 
 execute as @a[tag=BikeEquip] run clear @s minecraft:carrot_on_a_stick[custom_name='["",{"text":"Bicycle","italic":false,"color":"red"}]',lore=['["",{"text":"A folding bicycle that allows faster","italic":false}]','[{"text":"movement than the Running Shoes.","italic":false}]'],custom_model_data=5]
 execute as @a[tag=BikeEquip] run item replace entity @s armor.head with carrot_on_a_stick[custom_name='["",{"text":"Bicycle","italic":false,"color":"red"}]',lore=['["",{"text":"A folding bicycle that allows faster","italic":false}]','[{"text":"movement than the Running Shoes.","italic":false}]'],custom_model_data=5]
-execute as @a[tag=BikeEquip,tag=!Surfing,scores={BattleStart=0,RadioSelect=2}] unless entity @s[scores={MusicTitles=56},tag=DSSound] run function johto:tools/forceclick
 execute at @a[tag=BikeEquip] run function johto:sound/playglobalsfx {sfx:"equipbicycle",category:"player"}
-
 execute as @a[tag=BikeEquip] run tag @s add CyclingMusic
+execute as @a[tag=BikeEquip] run runmolang "q.run_script('request_music_change', (q.player.has_tag('DSSound') ? 'ds' : 'gb') + '/misc/cycling', 0, 2000)" @s
+scoreboard players set @a[tag=BikeEquip] click 0
 tag @a[tag=BikeEquip] remove BikeEquip
 
 
@@ -137,7 +128,7 @@ tag @a[nbt={Inventory:[{Slot:103b,components:{"minecraft:custom_name": '{"extra"
 execute as @a[tag=Cycling] unless entity @s[nbt={Inventory:[{Slot:103b,components:{"minecraft:custom_name":'{"extra":[{"color":"red","italic":false,"text":"Bicycle"}],"text":""}'}}]}] run tag @s remove Cycling
 
 #Stops music if players dequips cycle
-execute as @a[tag=CyclingMusic,tag=!Cycling,tag=!Surfing,scores={BattleStart=0,RadioSelect=2}] unless entity @s[scores={MusicTitles=56},tag=DSSound] run function johto:tools/forceclick
+execute as @a[tag=CyclingMusic,tag=!Cycling] run runmolang "q.run_script('request_music_change', 0, 0, 2000)" @s
 execute as @a[tag=CyclingMusic,tag=!Cycling] run tag @s remove CyclingMusic
 
 
@@ -147,26 +138,14 @@ title @a[team=battletower] actionbar ["",{"text":"Your Battle Points: "},{"score
 
 #-------------------------------------------------------------------------------------------------------------------------
 #Music-based commands
-#Evolution music
-execute as @a[tag=Evolving,scores={MusicCooldown=-1},tag=!DSSound] run function johto:sound/overwriterecord {track:"gb/misc/evolution",duration:280}
-execute as @a[tag=Evolving,scores={MusicCooldown=-1},tag=DSSound] run function johto:sound/overwriterecord {track:"ds/misc/evolution",duration:280}
-execute as @a[tag=Evolved,tag=!DSSound] run function johto:sound/overwriterecord {track:"gb/sfx_local/caughtmon",duration:71}
-execute as @a[tag=Evolved,tag=DSSound] run function johto:sound/overwriterecord {track:"ds/sfx_local/caughtmon",duration:89}
-tag @a remove Evolved
 
 #Level Up SFX
 execute as @a[tag=LvUp] run function johto:sound/playlocalsfx {sfx:"levelup"}
 tag @a remove LvUp
 
-
-#Music rate: 86 ticks per 60 seconds
-
 #Runs the click trigger if player uses Carrot on a Stick
 execute as @a[scores={click=1..},tag=TempDelay,nbt={SelectedItem:{components:{"minecraft:custom_name":'{"extra":[{"color":"aqua","italic":false,"text":"Radio"}],"text":""}'}}}] run function johto:triggers/click
 tag @a[scores={click=1..},tag=!TempDelay,nbt={SelectedItem:{components:{"minecraft:custom_name":'{"extra":[{"color":"aqua","italic":false,"text":"Radio"}],"text":""}'}}}] add TempDelay
-
-#Detects if player has switched the slot of their radio, and refreshes their sound if so
-execute as @a[tag=!RadioOff] at @s run function johto:world/switchradiostation
 
 #-------------------------------------------------------------------------------------------------------------------------
 #Unlocks Fly spots by visiting respective Pokemon Centers, sets spawnpoint if player dies
@@ -280,7 +259,7 @@ spawnpoint @a[x=127,y=64,z=-582,distance=..5] 127 64 -582
 #Battle-related functions
 
 #Keep players inside radius
-execute as @a[scores={BattleStart=11..18}] run runmolangscript cobblemon:prevent_flee @s
+execute as @a run runmolangscript cobblemon:prevent_flee @s
 
 #Runs Whiteout function
 execute as @a[tag=Whiteout] run function johto:triggers/whiteout

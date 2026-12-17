@@ -1,0 +1,5 @@
+t.sound_data = q.player.data.sound;
+q.run_script('play_music', c.arg_1);
+t.track_data = q.run_script('resolve_track_data', c.arg_1);
+t.sound_data.oneshot_end = q.system_time_millis + t.track_data.oneshot_len;
+t.sound_data.oneshot_delay = c.arg_2 != 0 ? c.arg_2 : t.track_data.oneshot_delay;

@@ -1,0 +1,16 @@
+t.sound_data = q.player.data.sound;
+
+!q.is_blank(c.arg_1) && !q.player.has_tag('RadioOff') ? {
+    q.player.battle_music(c.arg_1);
+};
+
+t.sound_data.current_track = c.arg_1;
+t.sound_data.current_priority = c.arg_2;
+
+t.sound_data.requested_track = 0;
+t.sound_data.requested_priority = 0;
+t.sound_data.lock_until = 0;
+t.sound_data.fade_ms = 0;
+
+t.sound_data.oneshot_end = 0;
+t.sound_data.oneshot_delay = 0;

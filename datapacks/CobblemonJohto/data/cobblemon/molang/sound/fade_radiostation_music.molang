@@ -1,0 +1,5 @@
+t.sound_data = q.player.data.sound;
+t.sound_data.radiostation_track = 0;
+t.sound_data.current_priority == 2 ? {
+    q.run_script('fade_music', 667);
+};
