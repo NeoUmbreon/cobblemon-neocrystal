@@ -9,7 +9,7 @@ runs:
         python-version: '3.x'
 
     - name: Install dependencies
-      run: pip install pandas openpyxl
+      run: pip install pandas openpyxl pyjson5
       shell: bash
 
     - name: Process files

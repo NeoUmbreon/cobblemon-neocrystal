@@ -1,4 +1,5 @@
 import json
+import pyjson5
 import re
 import subprocess
 from pathlib import Path
@@ -184,8 +185,8 @@ def load_excel_teams(valid_items, valid_moves, excel_file):
 
             if "AI Data" in row and not pd.isna(row["AI Data"]):
                 try:
-                    ai["data"] = json.loads(row["AI Data"])
-                except json.JSONDecodeError:
+                    ai["data"] = pyjson5.decode(f"{{{row['AI Data']}}}")
+                except:
                     print(f"Error: Couldn't load AI Data for {trainer}")
 
             teams[trainer]["ai"] = ai
@@ -243,7 +244,7 @@ def load_excel_teams(valid_items, valid_moves, excel_file):
         
         if not pd.isna(row["EVs"]):
             try:
-                evs = json.loads(row["EVs"])
+                evs = pyjson5.decode(f"{{{row['EVs']}}}")
             except:
                 species = pokemon["species"]
                 print(f"Error: Couldn't load EVs for {trainer}'s {species}")
@@ -260,7 +261,12 @@ def load_excel_teams(valid_items, valid_moves, excel_file):
             pokemon["nature"] = nature
         
         if not pd.isna(row["IVs"]):
-            pokemon["ivs"] = int(row["IVs"])
+            try:
+                ivs = pyjson5.decode(f"{{{row['IVs']}}}")
+            except:
+                pokemon["ivs"] = int(row["IVs"])
+            else:
+                pokemon["ivs"] = ivs
 
         moveset = []
         for col in ["Move1", "Move2", "Move3", "Move4"]:
