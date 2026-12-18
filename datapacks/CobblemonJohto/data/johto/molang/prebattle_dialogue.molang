@@ -1,3 +1,9 @@
+!q.player.party.has_usable_pokemon ? {
+    q.player.tell('&7&oYou have no usable Pokémon!');
+    q.run_script('cobblemon:generic_forfeit');
+    return 0;
+};
+
 q.player.add_tag('InDialogue');
 q.npc.run_dialogue(q.player, v.trainer_id + '_interaction');
 
@@ -7,5 +13,3 @@ q.npc.run_dialogue(q.player, v.trainer_id + '_interaction');
     q.npc.set_npc_party(t.temp.party);
     t.temp.discard;
 };
-
-return 1;
