@@ -64,7 +64,7 @@ t.rct_trainer.ai.type == 'rct' ? {
         t.rct_trainer.ai.data.temp = 0;
         q.delete_variables(t.rct_trainer.ai.data);
     };
-    q.set_variable(t.rct_trainer.ai.data, 'maxSelectMargin', 0.01);
+    q.set_variable(t.rct_trainer.ai.data, 'maxSelectMargin', 0.00001);
 };
 q.length(t.trainer.bag) != 0 ? {
     t.rct_trainer.bag = q.array;
