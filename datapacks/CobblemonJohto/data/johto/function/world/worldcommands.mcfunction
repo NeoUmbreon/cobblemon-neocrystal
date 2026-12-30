@@ -131,11 +131,6 @@ execute as @a[tag=Cycling] unless entity @s[nbt={Inventory:[{Slot:103b,component
 execute as @a[tag=CyclingMusic,tag=!Cycling] run runmolang "q.run_script('request_music_change', 0, 0, 2000)" @s
 execute as @a[tag=CyclingMusic,tag=!Cycling] run tag @s remove CyclingMusic
 
-
-#Displays the player's Battle Points or Money if in a shop that uses them
-title @a[team=shops] actionbar [{"text":"Money: ₽"},{"score":{"name":"*","objective":"Money"}}]
-title @a[team=battletower] actionbar [{"text":"BP: "},{"score":{"name":"*","objective":"BattlePoints"}}]
-
 #-------------------------------------------------------------------------------------------------------------------------
 #Music-based commands
 
