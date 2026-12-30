@@ -12,16 +12,8 @@ t.type == 0 || t.id == 0 || t.currency == 0 || t.price == 0 ? { q.print('Error i
 t.amount = t.type == 'tutor' ? 1 : math.max(1, c.arg_5);
 
 'check + deduct money';
-'note: the score check is unreliable if this is run from /runmolangscript (some timing issue?), but works from a molang env';
 t.cost = t.price * t.amount;
-q.run_command('execute as ' + q.player.username + ' if score @s ' + t.currency + ' matches ' + t.cost + '.. run tag @s add CanBuy');
-
-'fail';
-!q.player.has_tag('CanBuy') ? return 0;
-
-'success';
-q.player.remove_tag('CanBuy');
-q.run_command('scoreboard players remove ' + q.player.username + ' ' + t.currency + ' ' + t.cost);
+!q.run_script('johto:try_purchase', q.player, t.currency, t.cost) ? return 0;
 
 'play sfx';
 c.arg_6 != true ? q.run_command('execute as ' + q.player.username + ' run function johto:sound/playlocalsfx {sfx:"transaction"}');

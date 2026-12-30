@@ -147,9 +147,7 @@
                         "action": [
                             "v.amount = 1;",
                             "v.price = 500;",
-                            "q.run_command('execute as ' + q.player.username + ' if score @s Money matches ' + v.price + '.. run tag @s add CanBuy');",
-                            "!q.player.has_tag('CanBuy') ? { v.result_page = 'buyfail' };",
-                            "q.player.has_tag('CanBuy') ? { q.player.remove_tag('CanBuy'); v.result_page = 'buysuccess' };",
+                            "v.result_page = q.run_script('johto:can_afford', q.player, 'Money', v.price) ? 'buysuccess' : 'buyfail';",
                             "q.dialogue.set_page(v.result_page);"
                         ]
                     },
@@ -159,9 +157,7 @@
                         "action": [
                             "v.amount = 12;",
                             "v.price = 6000;",
-                            "q.run_command('execute as ' + q.player.username + ' if score @s Money matches ' + v.price + '.. run tag @s add CanBuy');",
-                            "!q.player.has_tag('CanBuy') ? { v.result_page = 'buyfail' };",
-                            "q.player.has_tag('CanBuy') ? { q.player.remove_tag('CanBuy'); v.result_page = 'buysuccess' };",
+                            "v.result_page = q.run_script('johto:can_afford', q.player, 'Money', v.price) ? 'buysuccess' : 'buyfail';",
                             "q.dialogue.set_page(v.result_page);"
                         ]
                     },

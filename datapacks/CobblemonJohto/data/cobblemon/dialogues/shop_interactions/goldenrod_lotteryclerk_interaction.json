@@ -83,9 +83,7 @@
                         "value": "yes",
                         "action": [
                             "v.price = 300;",
-                            "q.run_command('execute as ' + q.player.username + ' if score @s Money matches ' + v.price + '.. run tag @s add CanBuy');",
-                            "!q.player.has_tag('CanBuy') ? { v.result_page = 'buyfail' };",
-                            "q.player.has_tag('CanBuy') ? { q.player.remove_tag('CanBuy'); q.run_command('scoreboard players remove ' + q.player.username + ' Money ' + v.price); q.run_command('execute as ' + q.player.username + ' run function johto:sound/playlocalsfx {sfx:\"transaction\"}'); v.result_page = 'buysuccess' };",
+                            "q.run_script('johto:can_afford', q.player, 'Money', v.price) ? { q.run_command('execute as ' + q.player.username + ' run function johto:sound/playlocalsfx {sfx:\"transaction\"}'); v.result_page = 'buysuccess' } : { v.result_page = 'buyfail' } ;",
                             "q.dialogue.set_page(v.result_page);"
                         ]
                     },
@@ -174,7 +172,7 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
-                            "'sfx would go here';",
+                            "'TODO: sfx';",
                             "q.dialogue.next_page;"
                         ]
                     }
@@ -219,6 +217,7 @@
                         "text": "Next",
                         "value": "next",
                         "action": [
+                            "q.run_command('scoreboard players remove ' + q.player.username + ' Money ' + v.price);",
                             "v.cmd = ( v.num == 1 ? ('givetm ' + v.item_formatted + ' ' + q.player.username) : ('give ' + q.player.username + ' cobblemon:' + v.item_formatted) );",
                             "v.sound = ( v.num == 1 ? 'gettm' : 'item' );",
                             "q.run_command('execute as ' + q.player.username + ' run function johto:sound/playlocalsfx {sfx:\"' + v.sound + '\"}');",

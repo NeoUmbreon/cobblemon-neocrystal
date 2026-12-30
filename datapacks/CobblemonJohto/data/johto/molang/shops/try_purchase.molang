@@ -1,0 +1,6 @@
+q.run_script('johto:can_afford', c.arg_1, c.arg_2, c.arg_3) ? {
+    q.run_command('scoreboard players remove ' + c.arg_1.username + ' ' + c.arg_2 + ' ' + c.arg_3);
+    return true;
+} : {
+    return false;
+};

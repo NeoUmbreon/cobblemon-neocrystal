@@ -1,0 +1,12 @@
+t.success_tag = 'CanAfford';
+
+'NOTE: this seems to be unreliable if this is run from /runmolangscript';
+'q.run_command applies the tag after the has_tag query (some race condition?)';
+'works fine from a molang env tho :shrug:';
+q.run_command('execute as ' + c.arg_1.username + ' if score @s ' + c.arg_2 + ' matches ' + c.arg_3 + '.. run tag @s add ' + t.success_tag);
+c.arg_1.has_tag(t.success_tag) ? {
+    c.arg_1.remove_tag(t.success_tag);
+    return true;
+} : {
+    return false;
+};

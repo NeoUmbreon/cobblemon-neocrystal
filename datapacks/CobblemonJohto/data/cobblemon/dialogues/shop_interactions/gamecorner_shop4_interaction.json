@@ -309,9 +309,7 @@
                             "v.message = 'Is there anything else you\\'d like?';",
                             "v.callback == 'tmlist' ? { v.cmd = 'givetm ' + v.id + ' ' + q.player.username };",
                             "v.callback == 'itemlist' ? { v.cmd = 'give ' + q.player.username + ' cobblemon:' + v.id };",
-                            "q.run_command('execute as ' + q.player.username + ' if score @s Coins matches ' + v.price + '.. run tag @s add CanBuy');",
-                            "!q.player.has_tag('CanBuy') ? { v.result_page = 'buyfail' };",
-                            "q.player.has_tag('CanBuy') ? { q.player.remove_tag('CanBuy'); q.run_command('scoreboard players remove ' + q.player.username + ' Coins ' + v.price); q.run_command('execute as ' + q.player.username + ' run function johto:sound/playlocalsfx {sfx:\"transaction\"}'); q.run_command(v.cmd); v.result_page = 'buysuccess' };",
+                            "q.run_script('johto:try_purchase', q.player, 'Coins', v.price) ? { q.run_command('execute as ' + q.player.username + ' run function johto:sound/playlocalsfx {sfx:\"transaction\"}'); q.run_command(v.cmd); v.result_page = 'buysuccess' } : { v.result_page = 'buyfail' } ;",
                             "q.dialogue.set_page(v.result_page);"
                         ]
                     },
