@@ -1,7 +1,7 @@
 {
   "speakers": {
     "npc": {
-      "name": "Beauty Salon",
+      "name": " ",
       "face": {
         "type": "artificial",
         "modelType": "npc",
@@ -15,7 +15,8 @@
       "id": "greeting",
       "speaker": "npc",
       "lines": [
-        "I do only one haircut a day, sorry. I'm done for today."
+        "I do only one haircut a day, sorry.",
+        "I'm done for today."
       ],
       "input": {
         "type": "option",
@@ -24,9 +25,7 @@
           {
             "text": "Close",
             "value": "close",
-            "action": [
-              "q.dialogue.close();"
-            ]
+            "action": "q.dialogue.close;"
           }
         ]
       }
