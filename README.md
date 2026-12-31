@@ -116,7 +116,7 @@ This is an overhaul of Jond's [Cobblemon Johto](https://www.curseforge.com/minec
 3. In Minecraft, enable the resource pack named `CobblemonJohtoMusicPack`.
 
 #### Server-enforced map-specific settings (e.g. challenge mode)
-- Run this command: `/opendialogue config @s`
+- Run this command: `/opendialogue serverconfig @s`
 
 #### Running this on a dedicated server?
 - Ensure these values are set in your `server.properties`
