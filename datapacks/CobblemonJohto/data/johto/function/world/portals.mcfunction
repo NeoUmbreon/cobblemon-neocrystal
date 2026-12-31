@@ -657,9 +657,7 @@ execute as @s[x=-1032,y=65,z=-342,dx=4,dy=4] at @s run function johto:tools/tpwi
 
 
 #Ruins of Alph Aerodactyl Chamber
-tp @s[x=182,y=63,z=-251,dx=3,dy=3] 184.5 50 -148 ~0 ~0
-
-execute as @s[x=182,y=64,z=-251,dx=3,dy=3] at @s run function johto:tools/tpwithsfx {xyz:"184 50 -147",sfx:"exitbuilding"}
+execute as @s[x=182,y=64,z=-251,dx=3,dy=3] at @s run function johto:tools/tpwithsfx {xyz:"185.0 50 -149",sfx:"exitbuilding"}
 
 #Aerodactyl Room Exit
 
